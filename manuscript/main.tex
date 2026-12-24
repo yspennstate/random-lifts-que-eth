@@ -1,0 +1,960 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Non-Exchangeable Fiber Quantum Unique Ergodicity, Fiber Eigenstate Thermalization, Individual-Eigenvector Gaussian Waves, and Bulk Sine_1 Universality for Random N-Lifts of General Base Graphs},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{Non-exchangeable fiber quantum unique ergodicity,\\ fiber eigenstate thermalization, individual-eigenvector\\ Gaussian waves, and bulk $\mathrm{Sine}_1$ universality\\ for random $N$-lifts of general base graphs}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+Let $H=(V_H,E_H)$ be a fixed finite connected simple base graph with minimum degree $\delta(H)\ge 3$, and let $G\sim\mathcal{G}_N(H)$ be a uniform random $N$-lift of $H$ with adjacency matrix $A_G$. The ensemble symmetry group $S_N^{|V_H|}$ preserves every fiber $V_x=\{x\}\times\{1,\dots,N\}$ individually, so fiber masses and lifted-edge inner products are ensemble invariants.
+
+Conditional on three 2026 preprints (Huang--Xu, He--Huang--Wang, and Bourgade--Huang), we prove four results in the regular bulk spectrum $\mathcal{S}$ of the universal cover $\widetilde{H}$: quantitative non-uniform Fiber Quantum Unique Ergodicity for all new bulk eigenvectors ($0\notin I$ if $H$ is bipartite), quantitative Fiber Eigenstate Thermalization away from an explicit algebraic resonance locus $\mathcal{E}_H^{\mathrm{ETH}}$, quantitative mixed fourth moments and individual-eigenvector $W_2$ Gaussian-wave limits on finite balls of $\widetilde{H}$, and bulk $\mathrm{Sine}_1$ universality for the new (and, away from $\spec(A_H)$, full) eigenvalue point process.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 60B20; Secondary 05C80, 15B52, 81Q50.\\
+\textbf{Keywords:} Random lifts, quantum unique ergodicity, eigenstate thermalization, Gaussian wave, bulk universality, $\mathrm{Sine}_1$, loop equations.
+
+\section{Introduction, scope, dependencies, and main theorems}\label{sec:intro}
+
+\subsection{Setup and scope}
+\leavevmode\phantomsection\label{nt:basegraph}Let $H=(V_H,E_H)$ be a fixed finite connected simple base graph with vertex set $V_H$ of size $n_H:=|V_H|$, undirected edge set $E_H$ of size $m_H:=|E_H|$, and directed edge set $\vec{E}_H:=\{(x,y):\{x,y\}\in E_H\}$ of size $2m_H$. Denote the vertex degrees by $d_x:=\deg_H(x)$, the minimum degree by $\delta(H):=\min_{x\in V_H}d_x\ge 3$, and the maximum degree by $d_{\max}:=\max_{x\in V_H}d_x$. For an integer $N\ge 1$, write $[N]:=\{1,\dots,N\}$.
+
+\leavevmode\phantomsection\label{nt:lift}A \emph{random $N$-lift} $G\sim\mathcal{G}_N(H)$ has vertex set $V(G):=V_H\times [N]$, partitioned into $|V_H|$ fibers $V_x:=\{x\}\times [N]$ with total vertex count $M:=|V_H|N$, and independently for each undirected base edge $e=\{x,y\}\in E_H$ a uniformly random bijection $\sigma_{xy}\in S_N$ (with inverse $\sigma_{yx}:=\sigma_{xy}^{-1}$) joining $(x,i)$ to $(y,\sigma_{xy}(i))$ for $i\in[N]$. Because $H$ is simple, every lift $G\in\mathcal{G}_N(H)$ is automatically simple.
+
+\leavevmode\phantomsection\label{nt:oldnew}Let $A_G$ denote the adjacency matrix of $G$, and $A_H$ that of $H$. The $|V_H|$-dimensional subspace $\mathcal{V}_{\mathrm{old}}:=\Span\{\1_{V_x}:x\in V_H\}$ of fiber-constant functions is $A_G$-invariant with $A_G|_{\mathcal{V}_{\mathrm{old}}}\cong A_H$; its eigenvalues are the \emph{old} eigenvalues. Its orthogonal complement
+\begin{equation}\label{eq:vnew}
+\mathcal{V}_{\mathrm{new}}:=\mathcal{V}_{\mathrm{old}}^\perp
+=\Bigl\{u\in\R^{V(G)}:\sum_{i=1}^N u(x,i)=0\ \text{for all } x\in V_H\Bigr\}
+\end{equation}
+carries the $|V_H|(N-1)$ \emph{new} eigenvalues and \emph{new} eigenvectors.
+
+\subsection{Relation to prior work and precise scope}
+On uniform random $d$-regular graphs $\mathcal{G}_{N,d}$ ($d\ge 3$), complete eigenvector delocalization holds by Huang and Yau~\cite[Theorem~1.4]{HY25}, and probabilistic quantum unique ergodicity (QUE) for deterministic observables independent of $G$ holds for large fixed $d$ by Bauerschmidt, Huang, and Yau~\cite[Corollary~1.3(ii)]{BHY19} and for all fixed $d\ge 3$ by $S_N$ vertex exchangeability combined with~\cite[Theorem~1.4]{HY25}. Bulk $\mathrm{Sine}_1$ universality for $\mathcal{G}_{N,d}$ at fixed degree $d\ge 3$ was proved by He, Huang, and Wang~\cite[Theorem~1.1]{HHW26} (which also establishes mixed fourth moments and joint Gaussian waves) and independently by OpenAI~\cite[Theorem~1.1 and Proposition~3.1]{OpenAI26} (whose Proposition~3.1 establishes individual-eigenvector joint moments at sampled edges matching independent variance-one Gaussians up to $n^{-c}$ on $\mathcal{G}_{N,d}$). Earlier, Backhausz and Szegedy~\cite{BS19} established Gaussian wave limits for almost-eigenvectors of random regular graphs, and Anantharaman and Le~Masson~\cite{ALM15} proved quantum ergodicity on large regular graphs.
+
+For random $N$-lifts $\mathcal{G}_N(H)$ of a general base graph $H$ ($\delta(H)\ge 3$), the ensemble symmetry group is $S_N^{|V_H|}$, which preserves every fiber $V_x$ individually. Consequently, the fiber masses $\sum_{i=1}^N |u(x,i)|^2$, fiber inner products $\sum_{i=1}^N u_a(x,i)u_b(x,i)$, and lifted-edge inner products $\sum_{i=1}^N u_a(x,i)u_b(y,\sigma_{xy}(i))$ are invariant under every symmetry of the ensemble. On average over bulk eigenvectors, Anantharaman and Sabri~\cite{AS19a,AS19b} proved quantum ergodicity for local observables on graphs converging to trees of finite cone type (including random $N$-lifts with $\delta(H)\ge 3$, \cite[Corollary~4.1 and \S4.4]{AS19b}, yielding averaged versions of the fiber-mass and lifted-edge equidistribution in \cref{thm:A} without rate), and Bordenave, Letrouit, and Sabri~\cite[Corollary~6.20]{BLS26} proved averaged quantum ergodicity and quantum mixing for fiber-mean-zero local observables on random $N$-lifts (complementary to the fiber-constant off-diagonal overlaps in \cref{thm:B}). Huang and Xu~\cite{HX26} proved the quantitative local law and complete eigenvector delocalization $\|u\|_\infty\le (\log N)^C/\sqrt{N}$ on $\mathcal{G}_N(H)$, without universality or QUE. Dembo and McKenzie~\cite[Theorem~1.8 and Definition~1.6]{DM26} (taking all $d_{ij}\in\{0,1\}$ gives the random $N$-lift of $H$) proved Gaussian wave limits on trees of finite cone type for an eigenvector \emph{sampled uniformly at random} from a shrinking spectral window, up to a finite exceptional set of energies and allowing a free variance factor, noting that the lack of global symmetry prevents deducing empirical covariance convergence from window averaging (and in~\cite[Theorem~1.11]{DM26} characterizing the Gaussian wave as the unique typical eigenvector process with full tree covariance $\operatorname{Im}G$, whereas our \cref{thm:A} provides only vertex and edge covariances and \cref{thm:C} supplies the individual-eigenvector fourth-moment bootstrap and arbitrary-radius convergence).
+
+We adapt and extend the entropy-and-switching architecture of~\cite{HHW26} to random $N$-lifts $\mathcal{G}_N(H)$ of arbitrary connected simple base graphs $H$ with $\delta(H)\ge 3$ (regular or non-regular, bipartite or non-bipartite). Relative to the averaged, regular-graph, and local-law results reviewed above, the main advances are:
+\begin{enumerate}
+\item \emph{Fiber-QUE} (\cref{thm:A}) and \emph{Fiber-ETH} (\cref{thm:B}) holding \emph{simultaneously for every} individual new bulk eigenvector (not merely a random eigenvector from a spectral window), with quantitative polynomial rates $N^{-\chi}$ and fixed variance normalization;
+\item \emph{Individual-eigenvector mixed fourth moments and arbitrary-radius $W_2$ Gaussian wave limits} (\cref{thm:C}) for every orthonormal $k$-tuple on all finite balls of $\widetilde{H}$; and
+\item \emph{Bulk $\mathrm{Sine}_1$ universality} (\cref{thm:D}) for random $N$-lifts of general (including non-regular) base graphs $H$.
+\end{enumerate}
+
+The main technical mechanisms adapted and introduced for non-regular lifts are: (i)~the non-regular universal-cover Schur-complement PSD frame (related to the Green-function basis of~\cite[Lemma~4.1]{DM26}) and exact Bethe free energy log-potential identity (\cref{lem:frame,lem:bethe}, complementing~\cite[Proposition~2.4]{DM26}); (ii)~exact Chaos-2 kernel classification and the non-regular trilinear lemma for Chaos $j\ge 3$ (\cref{lem:chaos2,lem:chaos3}, extending the regular trilinear lemma~\cite[Lemma~5.1]{HHW26}); (iii)~vertical Stieltjes integration bypassing eigenvalue rigidity (\cref{prop:deficit}) together with nondegenerate reference-Gaussian replacement on non-tree balls for $r_0\ge 1$ (\cref{prop:counting}); (iv)~the two-stage Chaos-2 $\to$ Chaos-4 bootstrap, zero-Fisher-deficit star Gaussianity (following~\cite{BS19,HHW26,DM26}), and direct coarea 2-Markov upgrade to arbitrary finite balls (\cref{sec:bootstrap}, compare~\cite[Lemma~2.6]{DM26}); and (v)~Fiber-QUE microscopic mean-resolvent locking, the universal tree bridge identity $R(A_4+sS_4)=\det(S_2)(s^2+1)\Delta$, and the unreversed block symplectic rotation $Z_0=\bigl(\begin{smallmatrix}0&-I_2\\I_2&0\end{smallmatrix}\bigr)$ yielding exact $\beta=1$ loop equations even when $\rho_x(E)\neq\rho_y(E)$ (\cref{sec:sine1}).
+
+\subsection{Explicit external inputs (conditional status)}
+All four main theorems are conditional on three unrefereed 2026 preprints (not re-proved here):
+\begin{enumerate}
+\item \textbf{Huang and Xu~\cite{HX26}:} Definition~1.1 and Proposition~2.1 (tree-like event $\overline{\Omega}$), Lemmas~2.2, 2.4, and 2.5 (Dyson solution, singular set $A_H$, bounds, and linear stability), Proposition~2.7 (tree Green's function), the proof of Proposition~3.5 eqs.~(3.10)--(3.12) (large-$|z|$ deterministic tail on $\overline{\Omega}$), Theorem~3.2 (quantitative local law), and Theorem~1.3 (complete delocalization).
+\item \textbf{He, Huang, and Wang~\cite{HHW26}:} \S4.2--4.3 (grid discretization eq.~(4.5), 1D clipping eq.~(4.6), and fixed-dimension Lemma~4.2), Lemma~4.3 (covariance-perturbation entropy continuity for Gaussian mixtures, eq.~(4.14)), \S4.4 Step~4 (bad-index conditioning cost), and the third-derivative Mehler-kernel bound in \S5.1 Step~2. All lift counting, 2-Markov coarea, switching, tightness, truncation, series-representation, and loop-equation arguments for non-regular lifts are proved explicitly below.
+\item \textbf{Bourgade and Huang~\cite{BH26}:} Definitions~1.1 and~1.3, Assumption~1.4, and Theorem~1.5 (characterization of $\mathrm{Sine}_\beta$ at $\beta=1$ with intensity $1/\pi$ by microscopic loop equations; the later December~2026 revision of~\cite{BH26} preserves Theorem~1.5 for $\beta=1$). Every hypothesis is verified explicitly in \cref{prop:flow}.
+\end{enumerate}
+
+\subsection{Universal cover geometry and regular bulk spectrum}
+\leavevmode\phantomsection\label{nt:ucover}Let $\widetilde{H}$ be the universal covering tree of $H$ with covering map $\pi:\widetilde{H}\to H$, and let $\C_+:=\{z\in\C:\operatorname{Im}z>0\}$. For $z\in\C_+$, let $m(z)=(m_{xy}(z))_{(x,y)\in\vec{E}_H}\in\C_+^{\vec{E}_H}$ be the unique solution to the directed-edge Dyson equation~\cite[eq.~(1.1), Lemma~2.2]{HX26}:
+\begin{equation}\label{eq:dyson}
+\begin{aligned}
+-\frac{1}{m_{xy}(z)} &= z + \sum_{w\sim y,\,w\neq x} m_{yw}(z), \qquad
+-\frac{1}{G_{xx}(z)} = z + \sum_{y\sim x} m_{xy}(z), \\
+G_{xy}(z) &= -G_{xx}(z)m_{xy}(z) = \frac{-m_{xy}(z)m_{yx}(z)}{1-m_{xy}(z)m_{yx}(z)}.
+\end{aligned}
+\end{equation}
+\leavevmode\phantomsection\label{nt:green}Here $G_{xx}(z)=\int_\R (t-z)^{-1}\,d\mu_x(t)$ is the diagonal Green's function of $A_{\widetilde{H}}$ at any vertex of type $x\in V_H$, with local spectral measure $\mu_x$. The average spectral measure is $\mu_{\widetilde{H}}:=|V_H|^{-1}\sum_{x\in V_H}\mu_x$, with Stieltjes transform $m_{\widetilde{H}}(z):=|V_H|^{-1}\sum_{x\in V_H}G_{xx}(z)$ and logarithmic potential $L_H(\lambda):=\int_\R \log|t-\lambda|\,d\mu_{\widetilde{H}}(t)$. Let $A_H\subset\R$ be the finite singular set of~\cite[eq.~(2.3)]{HX26}, and define the open regular bulk spectrum
+\begin{equation}\label{eq:bulkS}
+\mathcal{S}:=\Bigl\{\lambda\in\R\setminus A_H:\rho_{\widetilde{H}}(\lambda):=\frac{1}{\pi}\operatorname{Im}m_{\widetilde{H}}(\lambda+i0)>0\Bigr\},
+\end{equation}
+which is a finite union of bounded open intervals. By~\cite[Lemma~2.4]{HX26}, $m_{xy}$ and $G_{xx}$ are bounded and continuous on $\mathcal{S}$; moreover, taking imaginary parts in~\eqref{eq:dyson} shows that $\operatorname{Im}m_{xy}(\lambda+i0)=0$ would force $\operatorname{Im}m_{yw}(\lambda+i0)=0$ for all $w\sim y$ ($w\neq x$), which by connectivity and $\delta(H)\ge 3$ forces $\operatorname{Im}m_{e'}=0$ on all $e'\in\vec{E}_H$, contradicting $\rho_{\widetilde{H}}(\lambda)>0$. Thus on every compact interval $I\subset\mathcal{S}$, uniformly $\operatorname{Im}m_{xy}(\lambda)\asymp\operatorname{Im}G_{xx}(\lambda)\asymp 1$ and $|m_{xy}(\lambda)|\asymp|G_{xx}(\lambda)|\asymp 1$. \begin{equation}\label{eq:ldos}
+\begin{aligned}
+\rho_x(\lambda)&:=\frac{1}{\pi}\operatorname{Im}G_{xx}(\lambda+i0)>0,&\quad
+\rho_{xy}(\lambda)&:=\frac{1}{\pi}\operatorname{Im}G_{xy}(\lambda+i0),\\
+\bar{\sigma}_\lambda&:=\pi\rho_{\widetilde{H}}(\lambda)=\frac{1}{|V_H|}\sum_{x\in V_H}\operatorname{Im}G_{xx}(\lambda+i0),&\quad
+\theta_{xy}(\lambda)&:=\frac{\operatorname{Im}G_{xy}(\lambda+i0)}{\sqrt{\operatorname{Im}G_{xx}(\lambda+i0)\,\operatorname{Im}G_{yy}(\lambda+i0)}}.
+\end{aligned}
+\end{equation}
+Note that $\theta_{xy}(\lambda)\in(-1,1)$.
+
+\leavevmode\phantomsection\label{nt:ethlocus}Define the \emph{Chaos-2 off-diagonal resonance locus} $\mathcal{E}_H^{\mathrm{ETH}}\subset\mathcal{S}^2$ to be the set of pairs $(\lambda_1,\lambda_2)\in\mathcal{S}^2$ for which there exists a nonzero pair of vectors $(\alpha,\beta)\in\R^{V_H}\times\R^{V_H}$ satisfying the orthogonality-hyperplane constraint
+\begin{equation}\label{eq:eth1}
+\sum_{x\in V_H}\frac{\sqrt{\operatorname{Im}G_{xx}(\lambda_1)\operatorname{Im}G_{xx}(\lambda_2)}}{\sqrt{\bar{\sigma}_{\lambda_1}\bar{\sigma}_{\lambda_2}}}\,\alpha_x = 0
+\end{equation}
+and, on every undirected edge $\{x,y\}\in E_H$, the edge-consistency system
+\begin{equation}\label{eq:eth2}
+|\theta_{xy}(\lambda_1)|=|\theta_{xy}(\lambda_2)|,\qquad
+\begin{cases}
+\alpha_x=\beta_x=\alpha_y=\beta_y & \text{if }\theta_{xy}(\lambda_1)=\theta_{xy}(\lambda_2)\neq 0,\\
+\alpha_x=-\beta_x=-\alpha_y=\beta_y & \text{if }\theta_{xy}(\lambda_1)=-\theta_{xy}(\lambda_2)\neq 0,\\
+\alpha_x=\beta_y\ \text{and}\ \beta_x=\alpha_y & \text{if }\theta_{xy}(\lambda_1)=\theta_{xy}(\lambda_2)=0.
+\end{cases}
+\end{equation}
+Note that $\mathcal{E}_H^{\mathrm{ETH}}$ is a closed algebraic subset of $\mathcal{S}^2$.
+
+\leavevmode\phantomsection\label{nt:stars}For each $x\in V_H$, let $N_H(x):=\{y\in V_H:\{x,y\}\in E_H\}$ (with a fixed ordering) and let $C_x:=\{x\}\cup N_H(x)$ be the radius-1 star around $x$ in $\widetilde{H}$. For $\lambda\in\mathcal{S}$, define the $d_x$-dimensional star eigenvector hyperplane $\mathcal{H}_{x,\lambda}:=\{X\in\R^{d_x+1}:\sum_{y\sim x}X_y=\lambda X_x\}$ and the star covariance matrix $\Sigma_{x,\lambda}:=\bar{\sigma}_\lambda^{-1}\operatorname{Im}G|_{C_x}(\lambda+i0)$. More generally, for any finite subtree $\Gamma\subset\widetilde{H}$ with interior $\Gamma^\circ$ and boundary $\partial\Gamma$, let $\mathcal{H}_{\Gamma,\lambda}:=\{X\in\R^\Gamma:(A_\Gamma-\lambda)X|_{\Gamma^\circ}=0\}$ and $\Sigma_{\Gamma,\lambda}:=\bar{\sigma}_\lambda^{-1}\operatorname{Im}G|_\Gamma(\lambda+i0)$. For a $k$-tuple $\boldsymbol{\lambda}=(\lambda_1,\dots,\lambda_k)\in\mathcal{S}^k$, let $Z_{\Gamma,\boldsymbol{\lambda}}=(Z_{\Gamma,\lambda_1},\dots,Z_{\Gamma,\lambda_k})$ denote the centered Gaussian vector with independent components $Z_{\Gamma,\lambda_a}\sim\mathcal{N}(0,\Sigma_{\Gamma,\lambda_a})$, writing $Z_{x,\boldsymbol{\lambda}}:=Z_{C_x,\boldsymbol{\lambda}}$ and $Z_{B_R(x),E}^{(k)}:=Z_{B_R(x),(E,\dots,E)}$. For any orthonormal $k$-tuple of new eigenvectors $u_1,\dots,u_k\in\mathcal{V}_{\mathrm{new}}$ with eigenvalues $\lambda_1,\dots,\lambda_k$, set \leavevmode\phantomsection\label{nt:scaledX}$X_a(x,i):=\sqrt{M}\,u_a(x,i)$ ($M=|V_H|N$) and denote by $X_{C_{x,i}}\in\R^{k(d_x+1)}$ the restriction of $(X_1,\dots,X_k)$ to the lifted star $C_{x,i}:=\{(x,i)\}\cup\{(y,\sigma_{xy}(i)):y\sim x\}$. Denote by $\alpha_x(u):=\sum_{i=1}^N |u(x,i)|^2$ the fiber mass of $u$ on $V_x$, and by $W_2$ the quadratic Wasserstein distance.
+
+\subsection{Main theorems}
+
+\begin{theorem}[Quantitative non-uniform Fiber-QUE]\label{thm:A}
+Let $H$ be any finite connected simple graph with $\delta(H)\ge 3$, and let $I\subset\mathcal{S}$ be any compact bulk interval (with $0\notin I$ if $H$ is bipartite). Conditional on~\cite{HX26,HHW26}, there exist constants $b,\chi,C>0$ depending only on $H$ and $I$ such that with probability at least $1-CN^{-b}$ over $G\sim\mathcal{G}_N(H)$, simultaneously for every normalized new eigenvector $u\in\mathcal{V}_{\mathrm{new}}$ of $A_G$ with eigenvalue $\lambda\in I$, every fiber $x\in V_H$, and every directed base edge $(x,y)\in\vec{E}_H$,
+\begin{equation}\label{eq:thmA}
+\begin{aligned}
+\Bigl|\sum_{i=1}^N |u(x,i)|^2 - \frac{\rho_x(\lambda)}{\sum_{v\in V_H}\rho_v(\lambda)}\Bigr| &\le N^{-\chi},\\
+\Bigl|\sum_{i=1}^N u(x,i)u(y,\sigma_{xy}(i)) - \frac{\rho_{xy}(\lambda)}{\sum_{v\in V_H}\rho_v(\lambda)}\Bigr| &\le N^{-\chi}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{rem:bip0}
+The exclusion $0\notin I$ for bipartite $H$ is structurally required: for unbalanced bipartite $H$ ($|L|\neq|R|$), $0\in A_H$ is an atomic singular energy supporting one-sided $0$-eigenvectors; for balanced bipartite $H$ with $0\in\mathcal{S}$ (such as $K_{3,3}$), the Chaos-2 quadratic form $Q^{\mathrm{lift}}|_{\mathcal{N}_0}$ has a 1-dimensional kernel $(\alpha_L,\beta_L)=(+1,-1)$, $(\alpha_R,\beta_R)=(-1,+1)$ corresponding to an asymmetric bipartition-class weight mode.
+\end{remark}
+
+\begin{theorem}[Quantitative Fiber-ETH]\label{thm:B}
+Let $H$ be as in \cref{thm:A}, and let $K\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$ be any compact subset. As proved in \cref{lem:chaos2}(2):
+\begin{itemize}
+\item for every $E\in\mathcal{S}$ (with $E\neq 0$ if $H$ is bipartite), $(E,E)\notin\mathcal{E}_H^{\mathrm{ETH}}$, so $K=I\times I$ is admissible for any sufficiently small compact interval $I=[E-\delta,E+\delta]\subset\mathcal{S}$;
+\item if $H$ is $d$-regular and non-bipartite, $\mathcal{E}_H^{\mathrm{ETH}}=\varnothing$ (every compact $K\subset\mathcal{S}^2$ is admissible, including $(0,0)$);
+\item if $H$ is $d$-regular and bipartite, $\mathcal{E}_H^{\mathrm{ETH}}=\{(\lambda_1,\lambda_2)\in\mathcal{S}^2:\lambda_1+\lambda_2=0\}$.
+\end{itemize}
+Conditional on~\cite{HX26,HHW26}, there exist constants $b,\chi,C>0$ depending only on $H$ and $K$ such that with probability at least $1-CN^{-b}$, simultaneously for every orthogonal pair of normalized new eigenvectors $u_1\perp u_2$ in $\mathcal{V}_{\mathrm{new}}$ with $(\lambda_1,\lambda_2)\in K$, every $x\in V_H$, and every $(x,y)\in\vec{E}_H$,
+\begin{equation}\label{eq:thmB}
+\Bigl|\sum_{i=1}^N u_1(x,i)u_2(x,i)\Bigr|\le N^{-\chi},\qquad
+\Bigl|\sum_{i=1}^N u_1(x,i)u_2(y,\sigma_{xy}(i))\Bigr|\le N^{-\chi}.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Sharpness]\label{rem:sharpETH}
+On any bipartite base graph $H$, every lift $G\in\mathcal{G}_N(H)$ is deterministically bipartite with involution $\sigma_{\mathrm{bip}}$, so every new eigenvector $u_1$ at $\lambda_1$ has a chiral partner $u_2=\sigma_{\mathrm{bip}}u_1\in\mathcal{V}_{\mathrm{new}}$ at $\lambda_2=-\lambda_1$ satisfying $\sum_{i=1}^N u_1(x,i)u_2(x,i)=\pm\sum_{i=1}^N |u_1(x,i)|^2\not\to 0$. Thus $\lambda_1+\lambda_2=0$ is sharp.
+\end{remark}
+
+\begin{theorem}[Individual-eigenvector mixed fourth moments and full-tree $W_2$ Gaussian waves]\label{thm:C}
+Let $H$ be any finite connected simple graph with $\delta(H)\ge 3$, fix an integer $k\ge 1$, and let $I\subset\mathcal{S}$ be any compact bulk interval such that $0\notin I$ if $H$ is bipartite and $I\times I\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$. Conditional on~\cite{HX26,HHW26}:
+\begin{enumerate}
+\item \emph{(Quantitative mixed fourth moments)} There exist $b,\chi,C>0$ depending only on $H,I,k$ such that with probability at least $1-CN^{-b}$, simultaneously for all real orthonormal $k$-tuples $(u_1,\dots,u_k)\subset\mathcal{V}_{\mathrm{new}}$ with eigenvalues $\boldsymbol{\lambda}=(\lambda_1,\dots,\lambda_k)\in I^k$, every $x\in V_H$, and every quadruple of star indices $(a_\ell,j_\ell)_{\ell=1}^4$,
+\begin{equation}\label{eq:thmC1}
+\Bigl|\frac{1}{N}\sum_{i=1}^N \prod_{\ell=1}^4 (X_{C_{x,i}})_{a_\ell,j_\ell} - \E\Bigl[\prod_{\ell=1}^4 (Z_{x,\boldsymbol{\lambda}})_{a_\ell,j_\ell}\Bigr]\Bigr|\le N^{-\chi}.
+\end{equation}
+\item \emph{(Individual-eigenvector $W_2$ Gaussian wave convergence on arbitrary finite balls)} \leavevmode\phantomsection\label{nt:hatX}Fix $E\in\mathcal{S}$ (with $E\neq 0$ if $H$ is bipartite), any fixed radius $R_0\ge 1$, and any deterministic sequence $\delta_N\downarrow 0$. For each $x\in V_H$ and $i\in[N]$, define the ball field $\widehat{X}_{B_{R_0}((x,i))}\in\R^{k|B_{R_0}(x)|}$ to be the restriction of $X$ to the radius-$R_0$ tree ball $B_{R_0}((x,i),G)\cong B_{R_0}(x)$ when $B_{R_0}((x,i),G)$ is a tree, and $0$ on the non-tree indices (at most $N^{1/2}$ per fiber on $\overline{\Omega}$). Then
+\begin{equation}\label{eq:thmC2}
+\sup_{\substack{(u_1,\dots,u_k)\subset\mathcal{V}_{\mathrm{new}}\ \text{o.n.}\\ \max_a |\lambda_a-E|\le\delta_N}}
+\max_{x\in V_H} W_2\Bigl(\Law_{i\sim\Unif[N]}\bigl(\widehat{X}_{B_{R_0}((x,i))}\bigr),\; \Law\bigl(Z_{B_{R_0}(x),E}^{(k)}\bigr)\Bigr)\xrightarrow{\Prob} 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Bulk $\mathrm{Sine}_1$ universality for random $N$-lifts]\label{thm:D}
+Let $H$ be any finite connected simple graph with $\delta(H)\ge 3$ (regular or non-regular, bipartite or non-bipartite), and fix any regular bulk energy $E\in\mathcal{S}$ (with $E\neq 0$ if $H$ is bipartite). Conditional on~\cite{HX26,HHW26,BH26}, \leavevmode\phantomsection\label{nt:muN}the rescaled point process of new eigenvalues of $A_G$ around $E$ converges weakly in the vague topology to the $\mathrm{Sine}_1$ point process of intensity $1/\pi$:
+\begin{equation}\label{eq:thmD}
+\mu_N^{\mathrm{new}}:=\sum_{j\in\mathrm{new}}\delta_{M\pi\rho_{\widetilde{H}}(E)(\lambda_j-E)}\Longrightarrow\mathrm{Sine}_1.
+\end{equation}
+In particular, if $E\notin\spec(A_H)$, the full rescaled eigenvalue point process
+\[
+\mu_N:=\sum_{j=1}^M \delta_{M\pi\rho_{\widetilde{H}}(E)(\lambda_j-E)}
+\]
+converges vaguely in distribution to $\mathrm{Sine}_1$.
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_fiber_que.pdf}
+\caption{Empirical illustration of \cref{thm:A} and \cref{thm:C} on random lifts ($N=70$) of the non-regular base graph $K_5-e$ (three degree-$4$ vertices and two degree-$3$ vertices). (a)~Fiber masses $\alpha_x(u)$ of all new bulk eigenvectors from a single lift (filled circles for a degree-$3$ fiber, open circles for a degree-$4$ fiber) track the non-uniform universal-cover density ratio $\rho_x(\lambda)/(|V_H|\rho_{\widetilde{H}}(\lambda))$ (solid and dashed curves) rather than the uniform value $1/|V_H|$ (dotted line). (b)~Standardized degree-$3$ fiber coordinates across bulk eigenvectors match the standard Gaussian wave marginal $\mathcal{N}(0,1)$.}
+\label{fig:fiber_que}
+\end{figure}
+
+\section{Universal-cover Schur-complement frame and Bethe free energy}\label{sec:frame}
+
+\begin{lemma}[Exact Schur-complement quadratic forms and real PSD frame]\label{lem:frame}
+Fix a compact bulk interval $I\subset\mathcal{S}$ and $\boldsymbol{\lambda}=(\lambda_1,\dots,\lambda_k)\in I^k$.
+\begin{enumerate}
+\item \emph{(Pointwise star and edge quadratic forms)} For every $x\in V_H$, every $X_{C_x}=(X_x,(X_y)_{y\sim x})^\top\in\mathcal{H}_{x,\lambda}$, and every directed edge $(x,y)\in\vec{E}_H$ with $X_{xy}=(X_x,X_y)^\top\in\R^2$, writing $(\cdot)^+$ for the Moore--Penrose pseudoinverse on $\mathcal{H}_{x,\lambda}$,
+\begin{align}
+X_{C_x}^\top\bigl(\operatorname{Im}G|_{C_x}(\lambda+i0)\bigr)^+ X_{C_x}
+&= \sum_{y\sim x}\frac{|X_y+m_{xy}(\lambda)X_x|^2}{\operatorname{Im}m_{xy}(\lambda)}, \label{eq:starQF}\\
+X_{xy}^\top\bigl(\operatorname{Im}G|_{xy}(\lambda+i0)\bigr)^{-1} X_{xy}
+&= \frac{|X_y+m_{xy}(\lambda)X_x|^2}{\operatorname{Im}m_{xy}(\lambda)}
++ \frac{|X_x+m_{yx}(\lambda)X_y|^2}{\operatorname{Im}m_{yx}(\lambda)}. \label{eq:edgeQF}
+\end{align}
+\item \emph{(Exact pointwise quadratic cancellation)} \leavevmode\phantomsection\label{nt:Sigmaxy}Consequently, for every lift $G\in\mathcal{G}_N(H)$ and every vector $X\in\R^{V(G)}$ satisfying $(A_G-\lambda)X=0$ (with no assumption on fiber masses), setting $\Sigma_{xy,\lambda}:=\bar{\sigma}_\lambda^{-1}\operatorname{Im}G|_{xy}(\lambda+i0)$ and $X_{xy,i}:=(X(x,i),X(y,\sigma_{xy}(i)))^\top$,
+\begin{equation}\label{eq:quadcancel}
+\sum_{x\in V_H}\E_i\bigl[X_{C_{x,i}}^\top \Sigma_{x,\lambda}^+ X_{C_{x,i}}\bigr]
+- \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}\E_i\bigl[X_{xy,i}^\top \Sigma_{xy,\lambda}^{-1} X_{xy,i}\bigr] = 0.
+\end{equation}
+\item \emph{(Whitened coordinates and non-regular real PSD frame)} \leavevmode\phantomsection\label{nt:whitening}For each $x\in V_H$, choose a linear isomorphism $L_{x,\boldsymbol{\lambda}}:E_x:=\R^{kd_x}\to\mathcal{H}_{x,\boldsymbol{\lambda}}:=\bigoplus_{a=1}^k \mathcal{H}_{x,\lambda_a}$ such that $L_{x,\boldsymbol{\lambda}}L_{x,\boldsymbol{\lambda}}^\top=\Sigma_{x,\boldsymbol{\lambda}}:=\bigoplus_{a=1}^k \Sigma_{x,\lambda_a}$, adapted to the orthogonal decomposition $E_x=\bigoplus_{a=1}^k(S_{x,a}\oplus U_{x,a})$ where $S_{x,a}:=\R e_{x,0,a}$ corresponds to the normalized root coordinate $X_{x,a}/\sqrt{\bar{\sigma}_{\lambda_a}^{-1}\operatorname{Im}G_{xx}(\lambda_a)}$ and $\dim U_{x,a}=d_x-1\ge 2$; set $S_x:=\bigoplus_a S_{x,a}$ and $U_x:=\bigoplus_a U_{x,a}$. For each $y\sim x$, let $V_{xy}=\bigoplus_{a=1}^k V_{xy,a}\subset E_x$ ($\dim V_{xy}=2k$) be the edge subspace spanned by $Y\mapsto(L_{x,\boldsymbol{\lambda}}Y)_{x,a}$ and $Y\mapsto(L_{x,\boldsymbol{\lambda}}Y)_{y,a}$, let $P_{xy}:E_x\to V_{xy}$ be orthogonal projection, and let $W_{x\to y}:V_{xy}\to V_{yx}$ be the canonical orthogonal edge-reversal isometry. Define real symmetric operators $A_{xy}$ on $E_x$ for $Y\in E_x$ by
+\begin{equation}\label{eq:Axy}
+Y^\top A_{xy} Y := \sum_{a=1}^k \bar{\sigma}_{\lambda_a}\frac{|(L_{x,\boldsymbol{\lambda}}Y)_{y,a}+m_{xy}(\lambda_a)(L_{x,\boldsymbol{\lambda}}Y)_{x,a}|^2}{\operatorname{Im}m_{xy}(\lambda_a)}.
+\end{equation}
+Then for every $x\in V_H$ and $(x,y)\in\vec{E}_H$: $A_{xy}\succeq 0$, $\range(A_{xy})=V_{xy}$, $A_{xy}|_{V_{xy}}\succ 0$ uniformly on $I^k$, $\sum_{y\sim x}A_{xy}=I_{E_x}$, and $A_{xy}+W_{x\to y}^\top A_{yx} W_{x\to y}=P_{xy}$.
+\item \emph{(Strict negativity of transverse inner products)} \leavevmode\phantomsection\label{nt:transverse}Write $V_{xy,a}=\Span\{e_{x,0,a},e_{xy,a}\}$ where $e_{xy,a}\in U_{x,a}$ is the unique unit vector with $\langle (L_{x,\lambda_a}\cdot)_y,e_{xy,a}\rangle>0$. Then for every $x\in V_H$, $\lambda\in I$, and distinct neighbors $y\neq w$ of $x$,
+\begin{equation}\label{eq:cyw}
+c_{yw}^{(x,\lambda)}:=\langle e_{xy,\lambda},e_{xw,\lambda}\rangle
+= -\frac{|G_{xx}(\lambda)|^2(\operatorname{Im}m_{xy}(\lambda))(\operatorname{Im}m_{xw}(\lambda))}{\sqrt{\det(\operatorname{Im}G|_{xy}(\lambda))\det(\operatorname{Im}G|_{xw}(\lambda))}} < 0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~\leavevmode\phantomsection\label{nt:Dxy}Let $z=\lambda+i\eta$ with $\eta>0$. Every edge $\{x,y\}$ in $\widetilde{H}$ is a bridge, so by the Schur complement formula and~\eqref{eq:dyson},
+\begin{align*}
+G|_{xy}(z)^{-1}&=\begin{pmatrix}m_{yx}(z)^{-1}&1\\1&m_{xy}(z)^{-1}\end{pmatrix},\\
+D_{xy}(z)&:=-\operatorname{Im}G|_{xy}(z)^{-1}=\operatorname{diag}\!\Bigl(\frac{\operatorname{Im}m_{yx}(z)}{|m_{yx}(z)|^2},\,\frac{\operatorname{Im}m_{xy}(z)}{|m_{xy}(z)|^2}\Bigr)\succ 0.
+\end{align*}
+Since $G|_{xy}(z)$ is complex symmetric, $S_{xy}(z):=\operatorname{Im}G|_{xy}(z)=G|_{xy}D_{xy}\overline{G|_{xy}}$, hence $S_{xy}(z)^{-1}=(G|_{xy}^{-1})^*D_{xy}^{-1}G|_{xy}^{-1}$. For $X_{xy}=(X_x,X_y)^\top\in\R^2$, the entries of $G|_{xy}^{-1}X_{xy}$ are $m_{yx}^{-1}(X_x+m_{yx}X_y)$ and $m_{xy}^{-1}(X_y+m_{xy}X_x)$. Evaluating $(G|_{xy}^{-1}X_{xy})^*D_{xy}^{-1}(G|_{xy}^{-1}X_{xy})$ cancels $|m_{yx}|^2$ and $|m_{xy}|^2$, and letting $\eta\downarrow 0$ yields~\eqref{eq:edgeQF}.
+
+\leavevmode\phantomsection\label{nt:DCx}On the star $C_x=\{x\}\cup N_H(x)$, removing exterior branches gives
+\begin{align*}
+G|_{C_x}(z)^{-1}&=\begin{pmatrix}-z&\mathbf{1}^\top\\\mathbf{1}&\operatorname{diag}(m_{xy}(z)^{-1})_{y\sim x}\end{pmatrix},\\
+D_{C_x}(z)&:=-\operatorname{Im}G|_{C_x}(z)^{-1}=\operatorname{diag}\!\Bigl(\eta,\;\Bigl(\frac{\operatorname{Im}m_{xy}(z)}{|m_{xy}(z)|^2}\Bigr)_{y\sim x}\Bigr)\succ 0,
+\end{align*}
+so $S_{C_x}(z)^{-1}=(G|_{C_x}^{-1})^*D_{C_x}^{-1}G|_{C_x}^{-1}$. For any $X_{C_x}\in\mathcal{H}_{x,\lambda}$, the $x$-entry of $G|_{C_x}^{-1}X_{C_x}$ is $-i\eta X_x$, contributing $\eta X_x^2\to 0$ as $\eta\downarrow 0$, while each $y$-entry contributes $|X_y+m_{xy}X_x|^2/\operatorname{Im}m_{xy}$. As verified in the proof of \cref{lem:bethe}, the normal block decouples at $O(\eta)$ and $S_{C_x}(\lambda+i\eta)|_{\mathcal{H}_{x,\lambda}}\to\operatorname{Im}G|_{C_x}(\lambda+i0)|_{\mathcal{H}_{x,\lambda}}\succ 0$, so letting $\eta\downarrow 0$ gives~\eqref{eq:starQF}.
+
+(2)~Because $(A_G-\lambda)X=0$, every lifted star satisfies $X_{C_{x,i}}\in\mathcal{H}_{x,\lambda}$. Since $\sigma_{xy}$ is a bijection of $[N]$, averaging over $i\in[N]$ matches every directed-edge term identically between~\eqref{eq:starQF} and half the sum of~\eqref{eq:edgeQF}, proving~\eqref{eq:quadcancel}.
+
+(3)~Equations~\eqref{eq:starQF}--\eqref{eq:edgeQF} yield $\sum_{y\sim x}A_{xy}=I_{E_x}$ and $A_{xy}+W_{x\to y}^\top A_{yx}W_{x\to y}=P_{xy}$. Since $\operatorname{Im}m_{xy}(\lambda_a)>0$, $|X_{y,a}+m_{xy}(\lambda_a)X_{x,a}|^2=0$ for real $X_{x,a},X_{y,a}$ iff $X_{x,a}=X_{y,a}=0$, so $\range(A_{xy})=V_{xy}$ and $A_{xy}|_{V_{xy}}\succ 0$ uniformly on compact $I^k$.
+
+(4)~By~\cite[Proposition~2.7]{HX26}, for distinct neighbors $y\neq w$ of $x$ we have $G_{xy}=-G_{xx}m_{xy}$, $G_{xw}=-G_{xx}m_{xw}$, and $G_{yw}=G_{xx}m_{xy}m_{xw}$. Writing $g=G_{xx}$, $m_1=m_{xy}$, $m_2=m_{xw}$ and expanding $\operatorname{Im}(z)=(z-\bar{z})/(2i)$ gives the exact identity
+\[
+\operatorname{Im}(gm_1m_2)\operatorname{Im}(g)-\operatorname{Im}(gm_1)\operatorname{Im}(gm_2) = -|g|^2(\operatorname{Im}m_1)(\operatorname{Im}m_2)<0.
+\]
+Dividing by $\sqrt{\det(\operatorname{Im}G|_{xy})\det(\operatorname{Im}G|_{xw})}$ gives~\eqref{eq:cyw}.
+\end{proof}
+
+\begin{lemma}[Exact Bethe free energy and logarithmic potential identity]\label{lem:bethe}
+\leavevmode\phantomsection\label{nt:betheF}For any $\lambda\in\mathcal{S}$, define the Bethe free energy functional
+\[
+\mathcal{F}_\lambda(Z_\lambda):=\frac{1}{|V_H|}\sum_{x\in V_H}h_{\mathcal{H}_{x,\lambda}}(Z_{x,\lambda}) - \frac{1}{2|V_H|}\sum_{(x,y)\in\vec{E}_H}h(Z_{xy,\lambda}),
+\]
+where $h_{\mathcal{H}_{x,\lambda}}$ denotes differential entropy with respect to the induced Euclidean Lebesgue measure on $\mathcal{H}_{x,\lambda}$. Then
+\begin{equation}\label{eq:bethe}
+\mathcal{F}_\lambda(Z_\lambda) = \frac{1}{2|V_H|}\sum_{x\in V_H}\log(d_x+\lambda^2) - L_H(\lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $S_{xy}=G|_{xy}D_{xy}\overline{G|_{xy}}$ and $\det(G|_{xy}^{-1})=(1-m_{xy}m_{yx})/(m_{xy}m_{yx})$, we obtain $\det(\operatorname{Im}G|_{xy})=(\operatorname{Im}m_{xy})(\operatorname{Im}m_{yx})/|1-m_{xy}m_{yx}|^2$. On $C_x$ at $z=\lambda+i\eta$, the Schur complement of $\operatorname{diag}(m_{xy}^{-1})$ in $G|_{C_x}(z)^{-1}$ gives $\det(G|_{C_x}(z)^{-1})=G_{xx}(z)^{-1}\prod_{y\sim x}m_{xy}(z)^{-1}$, hence $\det S_{C_x}(\lambda+i\eta)=\eta|G_{xx}|^2\prod_{y\sim x}\operatorname{Im}m_{xy}$. For the unit normal $\hat{n}_x=(d_x+\lambda^2)^{-1/2}(-\lambda,1,\dots,1)^\top$, the resolvent identities $(A_{\widetilde{H}}-\lambda)\operatorname{Im}G=\eta\operatorname{Re}G$ and $(A_{\widetilde{H}}-\lambda)\operatorname{Im}G(A_{\widetilde{H}}-\lambda)=\eta I-\eta^2\operatorname{Im}G$ give $\hat{n}_x^\top S_{C_x}\hat{n}_x=\frac{\eta}{d_x+\lambda^2}(1-\eta\operatorname{Im}G_{xx})$ and $\|S_{C_x}\hat{n}_x|_{\mathcal{H}_{x,\lambda}}\|=O(\eta)$. Dividing by $\eta$ and sending $\eta\downarrow 0$ yields $\det(\operatorname{Im}G|_{C_x}|_{\mathcal{H}_{x,\lambda}})=(d_x+\lambda^2)|G_{xx}|^2\prod_{y\sim x}\operatorname{Im}m_{xy}$.
+
+\leavevmode\phantomsection\label{nt:PsiH}By the handshaking identity $\sum_x d_x=2|E_H|$, all factors of $\frac{1}{2}\log(2\pi e/\bar{\sigma}_\lambda)$ cancel, and every directed edge's $\frac{1}{2}\log\operatorname{Im}m_{xy}$ cancels between stars and edges, leaving $\mathcal{F}_\lambda(Z_\lambda)=\frac{1}{2|V_H|}\sum_{x\in V_H}\log(d_x+\lambda^2)+\operatorname{Re}\Psi_H(\lambda+i0)$, where
+\[
+\Psi_H(z):=\frac{1}{|V_H|}\sum_{x\in V_H}\log(-G_{xx}(z)) + \frac{1}{2|V_H|}\sum_{(x,y)\in\vec{E}_H}\log(1-m_{xy}(z)m_{yx}(z))
+\]
+on $\C_+$, with branches asymptotic to $-\log z$ as $z=it\to i\infty$. Viewing $\Psi_H$ as a function of $(z,(m_{xy}))$ via $-G_{xx}^{-1}=z+\sum_{y\sim x}m_{xy}$, each partial derivative vanishes identically: $\partial\Psi_H/\partial m_{xy}=|V_H|^{-1}(G_{xx}-m_{yx}/(1-m_{xy}m_{yx}))=0$ by~\eqref{eq:dyson}. Thus $\Psi_H'(z)=\partial\Psi_H/\partial z=|V_H|^{-1}\sum_x G_{xx}(z)=m_{\widetilde{H}}(z)=-\frac{d}{dz}\int_\R\log(z-t)\,d\mu_{\widetilde{H}}(t)$. Matching $-\log z+O(|z|^{-1})$ as $z=it\to i\infty$ yields $\Psi_H(z)=-\int_\R\log(z-t)\,d\mu_{\widetilde{H}}(t)$ identically on $\C_+$; taking real parts as $z\to\lambda+i0$ gives $\operatorname{Re}\Psi_H(\lambda+i0)=-L_H(\lambda)$ and proves~\eqref{eq:bethe}.
+\end{proof}
+
+\section{Projected Fisher information, monotonicity, and chaos coercivity}\label{sec:chaos}
+
+\leavevmode\phantomsection\label{nt:entdef}Let $\gamma_{E_x}$ denote the standard Gaussian measure on $E_x=\R^{kd_x}$, and let $\gamma_{V_{xy}}$ be its pushforward onto $V_{xy}$. For any edge-consistent tuple of probability laws $\boldsymbol{\mu}=(\mu_x)_{x\in V_H}$ on $(E_x)_{x\in V_H}$ (meaning $P_{xy\#}\mu_x=W_{y\to x\#}P_{yx\#}\mu_y$ for all $(x,y)\in\vec{E}_H$) with finite second moments, let $Y(x)\sim\mu_x$ and $G_x\sim\gamma_{E_x}$ be independent, and for $s\in(0,1)$ define the Gaussian-smoothed density $f_{x,s}:=d\Law(\sqrt{s}\,Y(x)+\sqrt{1-s}\,G_x)/d\gamma_{E_x}$, $u_{x,s}:=f_{x,s}-1$, and its conditional expectation $f_{xy,s}:=C_{xy}f_{x,s}:=\E_{\gamma_{E_x}}[f_{x,s}\mid P_{xy}]$. Writing $\Ent(f):=\int f\log f\,d\gamma$ and $I(f):=\int f|\nabla\log f|^2\,d\gamma$, define the lift entropy deficit and Chaos quadratic form
+\begin{equation}\label{eq:DeltaQ}
+\begin{aligned}
+\Delta_s^{\mathrm{lift}}(\boldsymbol{\mu})&:=\sum_{x\in V_H}\Ent(f_{x,s}) - \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}\Ent(f_{xy,s}),\\
+Q^{\mathrm{lift}}(\boldsymbol{\psi})&:=\sum_{x\in V_H}\|\psi_x\|_{L^2(\gamma_{E_x})}^2 - \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}\|C_{xy}\psi_x\|_{L^2(\gamma_{V_{xy}})}^2.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Non-regular projected Fisher information and monotonicity; cf.~\cite{BS19,HHW26,DM26}]\label{lem:fisher}
+\leavevmode
+\begin{enumerate}
+\item For smooth positive edge-consistent densities $(f_x)_{x\in V_H}$ with finite Fisher information,
+\begin{equation}\label{eq:fisher}
+\begin{aligned}
+\sum_{x\in V_H}I(f_x) - \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}I(f_{xy})
+= \sum_{(x,y)\in\vec{E}_H}\int_{E_x} f_x&\Bigl(\nabla\log\frac{f_x}{f_{xy}\circ P_{xy}}\Bigr)^\top\\
+&\times A_{xy}\Bigl(\nabla\log\frac{f_x}{f_{xy}\circ P_{xy}}\Bigr)\,d\gamma_{E_x} \ge 0.
+\end{aligned}
+\end{equation}
+\item For any edge-consistent $\boldsymbol{\mu}$ with finite second moments, $0\le\Delta_s^{\mathrm{lift}}(\boldsymbol{\mu})\le\Delta_t^{\mathrm{lift}}(\boldsymbol{\mu})$ on $0<s\le t<1$. If $Y(x)=L_{x,\boldsymbol{\lambda}}^{-1}X_{C_{x,i}}$ ($i\sim\Unif[N]$) arises from any $k$-tuple of eigenvectors of $A_G$ with eigenvalues $\boldsymbol{\lambda}\in I^k$ (with no covariance assumption), then for all $s\in(0,1)$,
+\begin{equation}\label{eq:DeltaF}
+\Delta_s^{\mathrm{lift}} = |V_H|\Bigl(\mathcal{F}_{\boldsymbol{\lambda}}(Z_{\boldsymbol{\lambda}}) - \mathcal{F}_{\boldsymbol{\lambda}}^{\mathrm{lift}}(\sqrt{s}\,X+\sqrt{1-s}\,Z_{\boldsymbol{\lambda}})\Bigr),
+\end{equation}
+where $\mathcal{F}_{\boldsymbol{\lambda}}^{\mathrm{lift}}(W):=|V_H|^{-1}\sum_{x\in V_H}h_{\mathcal{H}_{x,\boldsymbol{\lambda}}}(W_{C_{x,i}})-(2|V_H|)^{-1}\sum_{(x,y)\in\vec{E}_H}h(W_{xy,i})$.
+\item For every $j\ge 1$ and edge-consistent $\boldsymbol{\psi}$ in the $j$-th Wiener chaos,
+\begin{equation}\label{eq:jQ}
+j\,Q^{\mathrm{lift}}(\boldsymbol{\psi}) = \sum_{(x,y)\in\vec{E}_H}\int_{E_x}\bigl((I-C_{xy})\nabla\psi_x\bigr)^\top A_{xy}\bigl((I-C_{xy})\nabla\psi_x\bigr)\,d\gamma_{E_x}\ge 0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Since $\range(A_{xy})=V_{xy}$, directional derivatives in $A_{xy}^{1/2}\nabla$ commute with $C_{xy}$, giving $\int f_x(\nabla\log(f_x/f_{xy}))^\top A_{xy}(\nabla\log(f_x/f_{xy}))\,d\gamma_{E_x}=\int f_x(\nabla\log f_x)^\top A_{xy}(\nabla\log f_x)\,d\gamma_{E_x}-\int f_{xy}(\nabla\log f_{xy})^\top A_{xy}(\nabla\log f_{xy})\,d\gamma_{V_{xy}}$. Summing over $(x,y)\in\vec{E}_H$, using $\sum_{y\sim x}A_{xy}=I_{E_x}$ on the first sum and pairing $(x,y)$ with $(y,x)$ via $A_{xy}+W_{x\to y}^\top A_{yx}W_{x\to y}=P_{xy}$ (\cref{lem:frame}(3)) on the second sum yields~\eqref{eq:fisher}.
+
+(2)~Along the Ornstein--Uhlenbeck semigroup $f_{x,se^{-2u}}=P_u f_{x,s}$, convexity of Fisher information for Gaussian mixtures gives $I(f_{x,t})\le\frac{t}{1-t}\E|Y(x)|^2+\frac{d_x k t^2}{1-t}<\infty$, justifying de~Bruijn's identity $\frac{d}{du}\Delta_{se^{-2u}}^{\mathrm{lift}}\le 0$. Convexity of relative entropy gives $0\le\Ent(f_{xy,s})\le\Ent(f_{x,s})\le\frac{1}{2}(s\E|Y(x)|^2-d_x ks-d_x k\log(1-s))\to 0$ as $s\downarrow 0$, proving monotonicity. Expanding $\Ent(f_{x,s})=(h(\gamma_{E_x})-h(\sqrt{s}\,Y(x)+\sqrt{1-s}\,G_x))+\frac{s}{2}(\E|Y(x)|^2-d_x k)$ cancels all constants by $\sum_x d_x=2|E_H|$, cancels all $\frac{s}{2}\E|Y|^2$ terms identically by \cref{lem:frame}(2) eq.~\eqref{eq:quadcancel}, and cancels Jacobians between $Z_{\boldsymbol{\lambda}}$ and $\sqrt{s}\,X+\sqrt{1-s}\,Z_{\boldsymbol{\lambda}}$, giving~\eqref{eq:DeltaF}.
+
+(3)~Expand $\|(I-C_{xy})A_{xy}^{1/2}\nabla\psi_x\|_2^2=\|A_{xy}^{1/2}\nabla\psi_x\|_2^2-\|A_{xy}^{1/2}\nabla C_{xy}\psi_x\|_2^2$, sum over $(x,y)\in\vec{E}_H$, and apply \cref{lem:frame}(3) and the Wiener chaos identity $\|\nabla\psi\|_2^2=j\|\psi\|_2^2$.
+\end{proof}
+
+\begin{lemma}[Exact Chaos-2 coercivity: Fiber-QUE and Fiber-ETH]\label{lem:chaos2}
+\leavevmode\phantomsection\label{nt:normhyp}Fix $\lambda_a,\lambda_b\in\mathcal{S}$ and consider edge-consistent tuples $\boldsymbol{\psi}=(\psi_x)_{x\in V_H}$ in the 2nd Wiener chaos:
+\begin{itemize}
+\item \leavevmode\phantomsection\label{nt:Nlam}\emph{Diagonal case ($\lambda_a=\lambda_b=\lambda$, $k=1$):} $\psi_x(z)=\frac{1}{2}(z^\top S_x z-\Tr S_x)$ subject to the unit-norm hyperplane $\mathcal{N}_\lambda:=\{\boldsymbol{\psi}:\sum_{x\in V_H}\frac{\operatorname{Im}G_{xx}(\lambda)}{\bar{\sigma}_\lambda}(S_x)_{0,0}=0\}$.
+\item \leavevmode\phantomsection\label{nt:Nlamab}\emph{Off-diagonal case ($k=2$, cross-block):} $\psi_x(z_a,z_b)=z_a^\top M_x z_b$ subject to the orthogonality hyperplane $\mathcal{N}_{\lambda_a,\lambda_b}:=\{\boldsymbol{\psi}:\sum_{x\in V_H}\frac{\sqrt{\operatorname{Im}G_{xx}(\lambda_a)\operatorname{Im}G_{xx}(\lambda_b)}}{\sqrt{\bar{\sigma}_{\lambda_a}\bar{\sigma}_{\lambda_b}}}(M_x)_{0,0}=0\}$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item \emph{(Diagonal)} $\ker(Q^{\mathrm{lift}}|_{\mathcal{N}_\lambda})=\{0\}$ for every $\lambda\in\mathcal{S}$ if $H$ is non-bipartite, and for every $\lambda\in\mathcal{S}\setminus\{0\}$ if $H$ is bipartite. Hence \leavevmode\phantomsection\label{nt:kappa2}$Q^{\mathrm{lift}}(\boldsymbol{\psi})\ge\kappa_2(H,I)\|\boldsymbol{\psi}\|_2^2$ uniformly on compact $I\subset\mathcal{S}$ ($0\notin I$ if $H$ is bipartite).
+\item \emph{(Off-diagonal)} $\ker(Q^{\mathrm{lift}}|_{\mathcal{N}_{\lambda_a,\lambda_b}})=\{0\}$ whenever $(\lambda_a,\lambda_b)\in\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$ (defined in~\eqref{eq:eth1}--\eqref{eq:eth2}). In particular: $(E,E)\notin\mathcal{E}_H^{\mathrm{ETH}}$ for every $E\in\mathcal{S}$ ($E\neq 0$ if $H$ is bipartite); if $H$ is $d$-regular and non-bipartite then $\mathcal{E}_H^{\mathrm{ETH}}=\varnothing$; if $H$ is $d$-regular and bipartite then $\mathcal{E}_H^{\mathrm{ETH}}=\{(\lambda_1,\lambda_2)\in\mathcal{S}^2:\lambda_1+\lambda_2=0\}$. Consequently, $Q^{\mathrm{lift}}(\boldsymbol{\psi})\ge\kappa_2(H,K)\|\boldsymbol{\psi}\|_2^2$ uniformly on every compact $K\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $Q^{\mathrm{lift}}(\boldsymbol{\psi})=0$. Because $A_{xy}|_{V_{xy}}\succ 0$,~\eqref{eq:jQ} forces $(I-C_{xy})\partial_v\psi_x=0$ for all $(x,y)\in\vec{E}_H$ and $v\in V_{xy}$.
+
+\emph{Diagonal case.} Differentiating gives $(I-P_{xy})S_x P_{xy}=0$ for all $y\sim x$. Since $P_{xy}=\Pi_{S_x}+e_{xy}e_{xy}^\top$ and $\{e_{xy}:y\sim x\}$ spans $U_x$ ($\dim U_x=d_x-1\ge 2$), every eigenvalue of $\sum_{y\sim x}e_{xy}e_{xy}^\top$ on $U_x$ is strictly less than $d_x$. Hence $S_x$ preserves $S_x^{\mathrm{scal}}$ (scalar $\alpha_x$) and each line $\R e_{xy}$ ($S_x e_{xy}=\beta_{x,y}e_{xy}$). Symmetry and $c_{yw}^{(x,\lambda)}<0$ (\cref{lem:frame}(4)) give $\beta_{x,y}c_{yw}^{(x,\lambda)}=\beta_{x,w}c_{yw}^{(x,\lambda)}$, forcing $\beta_{x,y}=\beta_x$ independent of $y$, so $S_x=\alpha_x\Pi_{S_x}+\beta_x\Pi_{U_x}$. \leavevmode\phantomsection\label{nt:sxy}With $W_{x\to y}=\bigl(\begin{smallmatrix}\theta_{xy}&s_{xy}\\s_{xy}&-\theta_{xy}\end{smallmatrix}\bigr)$ ($s_{xy}:=\sqrt{1-\theta_{xy}^2}>0$), edge consistency $\operatorname{diag}(\alpha_x,\beta_x)=W_{x\to y}^\top\operatorname{diag}(\alpha_y,\beta_y)W_{x\to y}$ yields
+\begin{equation}\label{eq:diagcons}
+(\alpha_y-\beta_y)\theta_{xy}s_{xy}=0,\qquad
+\alpha_x=\theta_{xy}^2\alpha_y+s_{xy}^2\beta_y,\qquad
+\beta_x=s_{xy}^2\alpha_y+\theta_{xy}^2\beta_y.
+\end{equation}
+Since $\sum_{y\sim x}\operatorname{Im}G_{xy}(\lambda)=\lambda\operatorname{Im}G_{xx}(\lambda)$, if $\lambda\neq 0$ then every vertex $x$ has an incident edge with $\theta_{xy}(\lambda)\neq 0$, forcing $\alpha_x=\beta_x$ everywhere, then $\alpha_x=\alpha_y$ on every edge, so $\alpha_x=\beta_x\equiv c$ by connectivity, and $\mathcal{N}_\lambda$ forces $c|V_H|=0$, hence $c=0$. If $\lambda=0$ and $H$ is non-bipartite, on every edge with $\theta_{xy}(0)=0$ we have $\alpha_x-\beta_x=-(\alpha_y-\beta_y)$, and on every edge with $\theta_{xy}(0)\neq 0$ we have $\alpha_x-\beta_x=\alpha_y-\beta_y=0$; connectivity and an odd cycle force $\alpha_x=\beta_x\equiv c$ everywhere, hence $c=0$.
+
+\emph{Off-diagonal case.} Here $P_{xy,a}M_x(I-P_{xy,b})=0$ and $(I-P_{xy,a})M_x P_{xy,b}=0$, so $M_x$ maps $S_{x,b}\to S_{x,a}$ (scalar $\alpha_x$) and $U_{x,b}\to U_{x,a}$ (operator $B_x$) with $B_x e_{xy,b}=\beta_{x,y}e_{xy,a}$ and $B_x^\top e_{xy,a}=\beta_{x,y}e_{xy,b}$. For $y\neq w$, $\beta_{x,y}c_{yw}^{(x,\lambda_a)}=\beta_{x,w}c_{yw}^{(x,\lambda_b)}$ and $\beta_{x,w}c_{yw}^{(x,\lambda_a)}=\beta_{x,y}c_{yw}^{(x,\lambda_b)}$. Since $c_{yw}^{(x,\lambda_a)},c_{yw}^{(x,\lambda_b)}<0$, if $c_{yw}^{(x,\lambda_a)}=c_{yw}^{(x,\lambda_b)}$ for all $y\neq w$ then $\beta_{x,y}=\beta_x$ is independent of $y$; otherwise some pair $y\neq w$ has $(c_{yw}^{(x,\lambda_a)})^2\neq(c_{yw}^{(x,\lambda_b)})^2$, forcing $\beta_{x,y}=\beta_{x,w}=0$, and then for every third neighbor $z\sim x$ ($d_x\ge 3$), $\beta_{x,y}c_{yz}^{(x,\lambda_a)}=\beta_{x,z}c_{yz}^{(x,\lambda_b)}$ with $c_{yz}^{(x,\lambda_b)}<0$ forces $\beta_{x,z}=0$, hence $B_x=0$. In either case $\beta_{x,y}\equiv\beta_x$ is independent of $y$. Edge consistency $\operatorname{diag}(\alpha_x,\beta_x)=W_{x\to y}^{(a)\top}\operatorname{diag}(\alpha_y,\beta_y)W_{x\to y}^{(b)}$ gives the off-diagonal equations $\alpha_y\theta_a s_b-\beta_y s_a\theta_b=0$ and $\alpha_y s_a\theta_b-\beta_y\theta_a s_b=0$ with determinant $\theta_b^2-\theta_a^2$. If $|\theta_a|\neq|\theta_b|$ on some edge $\{x,y\}$, then $\alpha_y=\beta_y=0$, which forces $\alpha_u=\beta_u=0$ on all neighbors $u$ of $y$ and by connectivity $\boldsymbol{\psi}\equiv 0$. On edges with $|\theta_a|=|\theta_b|$, direct evaluation yields~\eqref{eq:eth2}, while $\boldsymbol{\psi}\in\mathcal{N}_{\lambda_a,\lambda_b}$ is~\eqref{eq:eth1}. Thus $\ker(Q^{\mathrm{lift}}|_{\mathcal{N}_{\lambda_a,\lambda_b}})\neq\{0\}\implies (\lambda_a,\lambda_b)\in\mathcal{E}_H^{\mathrm{ETH}}$.
+
+Checking the three special cases directly: when $\lambda_a=\lambda_b=E$ ($E\neq 0$, or $E=0$ with $H$ non-bipartite), the second branch of~\eqref{eq:eth2} never occurs, so the diagonal argument forces $\alpha_x=\beta_x\equiv c=0$, hence $(E,E)\notin\mathcal{E}_H^{\mathrm{ETH}}$. When $H$ is $d$-regular, $\theta_{xy}(\lambda)=\lambda/d$ is independent of $\{x,y\}$, so $|\theta_{xy}(\lambda_1)|=|\theta_{xy}(\lambda_2)|$ iff $|\lambda_1|=|\lambda_2|$. For $\lambda_1=\lambda_2\neq 0$, branch~1 gives $c=0$; for $\lambda_1=-\lambda_2\neq 0$, branch~2 gives $\alpha_x=-\alpha_y$ on every edge, which has a nonzero solution iff $H$ is bipartite; for $\lambda_1=\lambda_2=0$, branch~3 gives $\alpha_x-\beta_x=-(\alpha_y-\beta_y)$ on every edge, which has a nonzero solution iff $H$ is bipartite (with $(\alpha_L,\beta_L)=(+1,-1)$, $(\alpha_R,\beta_R)=(-1,+1)$, satisfying~\eqref{eq:eth1} because $|L|=|R|$ on a $d$-regular bipartite graph). Uniform coercivity on compact $I$ or $K$ follows from compactness of the finite-dimensional unit sphere.
+\end{proof}
+
+\begin{lemma}[Non-regular trilinear lemma and unconditional Chaos-$j$ coercivity for $j\ge 3$; extending~{\cite[Lemma~5.1]{HHW26}}]\label{lem:chaos3}
+\leavevmode
+\begin{enumerate}
+\item \leavevmode\phantomsection\label{nt:trilin}Fix $x\in V_H$ ($d_x\ge 3$), $k\ge 1$, and $\boldsymbol{\lambda}\in I^k$. Let $T$ be a symmetric trilinear form on $E_x=S_x\oplus U_x$ vanishing on all triples $((I-P_{xy})u, P_{xy}v, w)$ for $y\sim x$ and $u,v,w\in E_x$. Then $T(u,v,w)=0$ whenever any argument lies in $U_x$.
+\item \leavevmode\phantomsection\label{nt:kappaj}For every $j\ge 3$ and every compact $I\subset\mathcal{S}$, there is $\kappa_j(H,I,k)>0$ satisfying $Q^{\mathrm{lift}}(\boldsymbol{\psi})\ge\kappa_j(H,I,k)\|\boldsymbol{\psi}\|_2^2$ for all $\boldsymbol{\lambda}\in I^k$ and every edge-consistent tuple $\boldsymbol{\psi}$ in the $j$-th Wiener chaos (with no normalization hyperplane and no non-bipartite assumption).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~\leavevmode\phantomsection\label{nt:Tw}Fix $w\in E_x$ and define $T_w$ by $\langle T_w u,v\rangle=T(u,v,w)$. Then $T_w$ commutes with every $P_{xy}$ ($y\sim x$), so it preserves $S_x$ (the unique top eigenspace of $\sum_{y\sim x}P_{xy}$, eigenvalue $d_x$) and $U_x$. By symmetry, $T(u,v,w)=0$ whenever one argument lies in $S_x$ and another in $U_x$. On $V_{xy}\cap U_x=\Span\{e_{xy,1},\dots,e_{xy,k}\}$, self-adjointness gives a real symmetric $k\times k$ matrix $\Lambda_y(w)$ with $T_w e_{xy,a}=\sum_{b=1}^k (\Lambda_y(w))_{ab}e_{xy,b}$. For distinct $y\neq z$ adjacent to $x$, $(\Lambda_y(w))_{ab}c_{yz}^{(x,\lambda_b)}=(\Lambda_z(w))_{ab}c_{yz}^{(x,\lambda_a)}$ and symmetrically $(\Lambda_z(w))_{ab}c_{yz}^{(x,\lambda_b)}=(\Lambda_y(w))_{ab}c_{yz}^{(x,\lambda_a)}$. Partition $\{1,\dots,k\}$ by $a\sim b\iff c_{yz}^{(x,\lambda_a)}=c_{yz}^{(x,\lambda_b)}$ for all $y\neq z$. If $a\not\sim b$, pick $y\neq z$ with $c_{yz}^{(x,\lambda_a)}\neq c_{yz}^{(x,\lambda_b)}$; since both are strictly negative (\cref{lem:frame}(4)), $(c_{yz}^{(x,\lambda_b)})^2-(c_{yz}^{(x,\lambda_a)})^2\neq 0$, forcing $(\Lambda_q(w))_{ab}=0$ for all $q\sim x$. On each equivalence class $\mathcal{C}$, identify all $U_{x,a}$ ($a\in\mathcal{C}$) isometrically with one Euclidean space $U_{\mathcal{C}}$ ($\dim U_{\mathcal{C}}=d_x-1\ge 2$) via $e_{xy,a}\equiv e_{xy}$; then $(\Lambda_y(w))_{ab}=\Lambda_{ab}(w)$ is independent of $y$ and $T(u,v,w)=\sum_{\mathcal{C}}\sum_{a,b\in\mathcal{C}}\Lambda_{ab}(w)\langle u_a,v_b\rangle_{U_{\mathcal{C}}}$. For any $\mathcal{C}$, $a,b\in\mathcal{C}$, $c\in\{1,\dots,k\}$, and unit $f_1\in U_{x,c}$, choose a unit $f_2\in U_{\mathcal{C}}$ orthogonal to $f_1$ if $c\in\mathcal{C}$ (possible since $\dim U_{\mathcal{C}}\ge 2$) and set $u=f_2\in U_{x,a}$, $v=f_2\in U_{x,b}$, $w=f_1\in U_{x,c}$; symmetry gives $\Lambda_{ab}(w)=T(u,v,w)=T(u,w,v)=0$, so $\Lambda_{ab}(w)=0$ for all $w\in U_x$.
+
+(2)~If $Q^{\mathrm{lift}}(\boldsymbol{\psi})=0$ in chaos $j\ge 3$, then $(I-C_{xy})\partial_v\psi_x=0$ for all $v\in V_{xy}$, so $D^3\psi_x(z)$ satisfies (1) at every $z\in E_x$. Thus $D^j\psi_x$ vanishes whenever any argument is in $U_x$, so $\psi_x$ depends only on $S_x$, whence $C_{xy}\psi_x=\psi_x$ for all $(x,y)\in\vec{E}_H$ and $0=Q^{\mathrm{lift}}(\boldsymbol{\psi})=\sum_{x\in V_H}(1-d_x/2)\|\psi_x\|_2^2$, forcing $\boldsymbol{\psi}=0$ since $d_x\ge 3$. Compactness gives uniform $\kappa_j(H,I,k)>0$.
+\end{proof}
+
+\section{Finite-$N$ lift counting and resolvent-noise deficit bound}\label{sec:counting}
+
+\leavevmode\phantomsection\label{nt:ballnot}For an integer $r_0\ge 0$, define the tree neighborhoods on $\widetilde{H}$ by $B_0(C_x):=C_x$, $B_0(e_{xy}):=e_{xy}=\{x,y\}$, and for $r_0\ge 1$, $B_{r_0}(C_x):=B_{r_0+1}(x)$ and $B_{r_0}(e_{xy}):=B_{r_0}(x)\cup B_{r_0}(y)$. For a lift $G\in\mathcal{G}_N(H)$ and any vertex $(x,i)$ (resp.\ lifted edge $e_{xy,i}=\{(x,i),(y,\sigma_{xy}(i))\}$), call $i\in[N]$ a \emph{good index} for $B_{r_0}(C_x)$ (resp.\ $B_{r_0}(e_{xy})$) if $B_{r_0+2}((x,i),G)$ is a tree (resp.\ both $B_{r_0+2}((x,i),G)$ and $B_{r_0+2}((y,\sigma_{xy}(i)),G)$ are trees); whenever $(x,i)$ is good for $B_{r_0}(C_x)$, every neighbor $(y,\sigma_{xy}(i))$ also has a tree ball $B_{r_0+1}((y,\sigma_{xy}(i)),G)$. On the tree-like event $\overline{\Omega}$ of~\cite[Definition~1.1]{HX26} with $c=1/2$, for every fixed $r_0\ge 0$ every fiber has at most $C_{H,r_0}N^{1/2}$ bad indices.
+
+\leavevmode\phantomsection\label{nt:tildeW}To handle non-tree indices uniformly for all $r_0\ge 0$ (including triangles in $H$ at $r_0=0$ and singular covering-map pullbacks when $r_0\ge 1$), we define for any $W\in\R^{kM}$ and any independent nondegenerate reference Gaussian family $\xi^{\mathrm{ref}}$ the \emph{non-singular ball field} $\widetilde{W}_{B_{r_0}(C_{x,i})}$ (resp.\ $\widetilde{W}_{B_{r_0}(e_{xy,i})}$) by setting $\widetilde{W}_\Gamma:=W|_\Gamma$ on every good index $i$ and $\widetilde{W}_\Gamma:=\xi^{\mathrm{ref}}_\Gamma\sim\mathcal{N}(0,I_{k|\Gamma|})$ on every bad index $i$.
+
+\begin{proposition}[Finite-$N$ lift entropy lower bound on stars and radius-$r_0$ balls]\label{prop:counting}
+\leavevmode\phantomsection\label{nt:thetar0}Fix integers $k\ge 1$ and $r_0\ge 0$, and set $\vartheta_{r_0}:=\bigl(100(k(d_{\max}+1)d_{\max}^{r_0+1}+1)\bigr)^{-1}$. For all sufficiently large $N$, there is an event $\mathcal{E}_{\mathrm{cnt},r_0}\subset\mathcal{G}_N(H)$ with $\Prob(\mathcal{E}_{\mathrm{cnt},r_0}^c)\le\exp(-N^{1-\vartheta_{r_0}})$ such that on $\mathcal{E}_{\mathrm{cnt},r_0}\cap\overline{\Omega}$, simultaneously for every $x\in\R^{kM}$ and every symmetric positive-definite $kM\times kM$ matrix $Q$ satisfying $\|x\|_\infty\le\frac{1}{2}N^{\vartheta_{r_0}}$ and $N^{-\vartheta_{r_0}}I\preceq Q\preceq N^{\vartheta_{r_0}}I$, with $\zeta\sim\mathcal{N}(0,Q)$ and $\xi^{\mathrm{ref}}$ independent of $i\sim\Unif[N]$,
+\begin{equation}\label{eq:cntbound}
+\begin{aligned}
+\sum_{x\in V_H}h\bigl(\widetilde{(x+\zeta)}_{B_{r_0}(C_{x,i})}\bigr) &- \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}h\bigl(\widetilde{(x+\zeta)}_{B_{r_0}(e_{xy,i})}\bigr)\\
+&\ge \frac{1}{N}h(\zeta) - C_{H,k,r_0}\bigl(N^{-\vartheta_{r_0}}\log N + N^{-1/2}\log N\bigr).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step~1 (Exact bipartite-matching profile counting).} \leavevmode\phantomsection\label{nt:starword}For any lift $G=(\sigma_e)_{e\in E_H}\in\mathcal{G}_N(H)$ and any vertex labeling $\tilde{\xi}:V_H\times[N]\to\mathcal{A}$ into a finite alphabet $\mathcal{A}$ of size $Q_{\mathcal{A}}:=|\mathcal{A}|$, form the ordered star word $w^{(x,i)}:=(\tilde{\xi}(x,i),(\tilde{\xi}(y,\sigma_{xy}(i)))_{y\sim x})\in\mathcal{A}^{d_x+1}$, star counts $n_x(w)=Np_x(w)$, and edge counts $e_{xy}(\alpha,\beta)=\sum_{w:w_x=\alpha,w_y=\beta}n_x(w)=Np_{xy}(\alpha,\beta)$. Each pair $(G,\tilde{\xi})$ determines $(w^{(x,i)})$ uniquely, and for each fixed word array with counts $n_x(w)$ there are independently $\prod_{\alpha,\beta}e_{xy}(\alpha,\beta)!$ compatible bijections $\sigma_{xy}\in S_N$ per edge $\{x,y\}\in E_H$. Since every lift in $\mathcal{G}_N(H)$ is simple, the exact expected number $\tilde{Z}_{\mathbf{p}}$ of labelings $\tilde{\xi}$ with profile $\mathbf{p}=(p_x)_{x\in V_H}$ is
+\begin{equation}\label{eq:exactcnt}
+\E_{\mathcal{G}_N(H)}[\tilde{Z}_{\mathbf{p}}] = \Bigl(\prod_{x\in V_H}\frac{N!}{\prod_w n_x(w)!}\Bigr)\Bigl(\prod_{\{x,y\}\in E_H}\frac{\prod_{\alpha,\beta}e_{xy}(\alpha,\beta)!}{N!}\Bigr).
+\end{equation}
+By Stirling's formula, $\log\E[\tilde{Z}_{\mathbf{p}}]=N\bigl(\sum_x H(p_x)-\frac{1}{2}\sum_{(x,y)}H(p_{xy})\bigr)+O_H(Q_{\mathcal{A}}^{d_{\max}+1}\log(N+1))$. By Markov's inequality and a union bound over the at most $(N+1)^{|V_H|Q_{\mathcal{A}}^{d_{\max}+1}}$ profiles at threshold $t=N^{1-\vartheta_{r_0}}$, outside an event of probability $\le\exp(-N^{1-\vartheta_{r_0}})$,
+\begin{equation}\label{eq:markovcnt}
+\log\tilde{Z}_{\mathbf{p}} \le N\Bigl(\sum_{x\in V_H}H(p_x)-\frac{1}{2}\sum_{(x,y)\in\vec{E}_H}H(p_{xy})\Bigr) + C_H Q_{\mathcal{A}}^{d_{\max}+1}\log(N+1) + N^{1-\vartheta_{r_0}}.
+\end{equation}
+
+\emph{Step~2 (Injective radius-$r_0$ super-coloring and Euler-formula $\log\delta$ cancellation).} \leavevmode\phantomsection\label{nt:gridcol}Set $\delta:=N^{-\vartheta_{r_0}}$, $L:=\lfloor\delta^{-5}\rfloor$, $q_0:=2L$, $q:=q_0^k$, $g(z):=\lfloor z\delta^{-4}\rfloor$, and $c(z):=\min(L-1,\max(-L,g(z)))$ coordinatewise. Let $\xi:=c(x+\zeta):V(G)\to[q]$. Define the radius-$r_0$ super-coloring $\tilde{\xi}:V(G)\to\mathcal{A}$ by $\tilde{\xi}(x,i):=\xi|_{B_{r_0}((x,i),G)}$ if $B_{r_0+1}((x,i),G)$ is a tree, and $\tilde{\xi}(x,i):=(*,\xi(x,i))$ otherwise.
+\begin{enumerate}
+\item The map $\xi\mapsto\tilde{\xi}$ is injective (even on bad vertices, since $(*,\xi(x,i))$ retains $\xi(x,i)$), so the number $Z_{\mathbf{p}}^{\mathrm{orig}}$ of colorings $\xi$ with super-profile $\mathbf{p}$ satisfies $Z_{\mathbf{p}}^{\mathrm{orig}}\le\tilde{Z}_{\mathbf{p}}$.
+\item The alphabet size satisfies $Q_{\mathcal{A}}\le q^{\max_x|B_{r_0}(x)|}+q$. Since $|B_{r_0}(x)|\le 1+d_{\max}^{r_0}$ and $q\le(2\delta^{-5})^k$, our choice $\vartheta_{r_0}=(100(k(d_{\max}+1)d_{\max}^{r_0+1}+1))^{-1}$ guarantees $5k(d_{\max}+1)\max_x|B_{r_0}(x)|\vartheta_{r_0}<1/10$, hence $Q_{\mathcal{A}}^{d_{\max}+1}\log(N+1)=o(N\delta)$ and $(10kd_{\max}^{r_0+1}+8)\vartheta_{r_0}<1/2$.
+\item By the chain rule and~\eqref{eq:markovcnt}, we have
+\[
+H(\xi)\le N\E_\zeta\Bigl[\sum_x H(\hat{p}_x)-\frac{1}{2}\sum_{(x,y)}H(\hat{p}_{xy})\Bigr]+C_H Q_{\mathcal{A}}^{d_{\max}+1}\log(N+1)+N\delta.
+\]
+For the lower bound on $H(\xi)$ in growing dimension $kM$, we combine two elementary steps matching~\cite[\S4.3]{HHW26}: for the unclipped grid labels $\xi^\circ=g(x+\zeta)\in\Z^{kM}$, Jensen's inequality on each grid cube of volume $\delta^{4kM}$ (dimension-free in the lower direction, cf.~\cite[eq.~(4.5)]{HHW26}) gives $H(\xi^\circ)+4kM\log\delta\ge h(x+\zeta)=h(\zeta)$, and subadditivity of conditional entropy plus the 1D clipping bound~\cite[eq.~(4.6)]{HHW26} applied coordinate by coordinate (each coordinate has mean $\le\frac{1}{2}\delta^{-1}$ and variance in $[\delta,\delta^{-1}]$) gives $H(\xi^\circ)-H(\xi)=H(\xi^\circ\mid\xi)\le\sum_{a,v}H(\xi^\circ_{a,v}\mid\xi_{a,v})\le CkM\delta^{-5}e^{-c/\delta}=o(N\delta)$. Hence $\E_\zeta[\sum_x H(\hat{p}_x)-\frac{1}{2}\sum_{(x,y)}H(\hat{p}_{xy})]\ge N^{-1}h(\zeta)-4k|V_H|\log\delta-C\delta$.
+\item For each base edge $\{x,y\}\in E_H$, soften the indicators on good indices (all but at most $2N^{1/2}$ indices on $\overline{\Omega}$) over transition intervals of half-width $\varrho=\delta^{3/2}/(10q_0)$. Each vertex $v\in V(G)$ lies in $B_{r_0}(e_{xy,i})$ for at most $2d_{\max}^{r_0+1}=O_{H,r_0}(1)$ indices $i\in[N]$, so $|\nabla\tilde{p}_{xy}^{\mathrm{soft}}(w)|^2\le C_{H,r_0,k}/(N\varrho^2)$, and Gaussian Poincar\'e with $Q\preceq\delta^{-1}I$ yields $\E\|\hat{p}_{xy}-\E\hat{p}_{xy}\|_1\le C\delta+O(N^{-1/2})$, hence $0\le H(\E\hat{p}_{xy})-\E H(\hat{p}_{xy})\le C(\delta+N^{-1/2})\log N$.
+\item On good indices (where $B_{r_0+2}((x,i),G)$ is a tree, so both $(x,i)$ and every neighbor $(y,\sigma_{xy}(i))$ carry tree $B_{r_0+1}$-balls; fraction $\ge 1-C_{H,r_0}N^{-1/2}$ in every fiber), the star super-word is in bijection with $\xi|_{B_{r_0}(C_{x,i})}$ and the edge super-pair with $\xi|_{B_{r_0}(e_{xy,i})}$. Conditioning on the good-index indicator (and on bad indices replacing with the nondegenerate reference Gaussian $\xi^{\mathrm{ref}}_\Gamma\sim\mathcal{N}(0,I_{k|\Gamma|})$, which has finite $O_{H,k,r_0}(1)$ entropy and bounded moments) costs $O(N^{-1/2}\log N)$ in both discrete and differential entropy by the standard mixture-entropy bounds~\cite[\S4.4 Step~4]{HHW26}. Applying~\cite[Lemma~4.2]{HHW26} on $B_{r_0}(C_x)$ (dimension $k|B_{r_0}(C_x)|$) and $B_{r_0}(e_{xy})$ (dimension $k|B_{r_0}(e_{xy})|$), the total coefficient of $4k\log\delta$ is
+\begin{equation}\label{eq:euler}
+\sum_{x\in V_H}|B_{r_0}(C_x)| - \sum_{\{x,y\}\in E_H}|B_{r_0}(e_{xy})|
+= \sum_{v\in V_H}\bigl(|V(B_{r_0+1}(v))|-|E(B_{r_0+1}(v))|\bigr) = \sum_{v\in V_H} 1 = |V_H|,
+\end{equation}
+since for each vertex $w$ of type $v$ in $\widetilde{H}$, the centers $x$ with $w\in B_{r_0+1}(x)$ minus the edges $e$ with $w\in B_{r_0}(e)$ count vertices minus edges of the finite tree $B_{r_0+1}(w)$, equal to $1$ by Euler's formula. Hence $4k|V_H|\log\delta$ cancels identically, proving~\eqref{eq:cntbound}.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Resolvent-noise entropy deficit bound via vertical Stieltjes integration]\label{prop:deficit}
+Fix $k\ge 1$, $r_0\ge 0$, and any compact subset $K\subset\mathcal{S}^k$ (in particular $K=I^k$ for compact $I\subset\mathcal{S}$). Conditional on~\cite{HX26,HHW26}, there exist constants $b,\omega,C>0$ depending only on $H,K,k,r_0$ such that with probability at least $1-CN^{-b}$ over $G\sim\mathcal{G}_N(H)$, simultaneously for all real orthonormal $k$-tuples $(u_1,\dots,u_k)\subset\mathcal{V}_{\mathrm{new}}$ with eigenvalues $\boldsymbol{\lambda}\in K$:
+\begin{enumerate}
+\item For $r_0=0$: $0\le\Delta_{1/2}^{\mathrm{lift}}\le N^{-\omega}$.
+\item \leavevmode\phantomsection\label{nt:jacF}For any fixed $r_0\ge 0$, let $N_{\Gamma,\lambda}:=(A_\Gamma-\lambda)|_{\Gamma^\circ,\Gamma}$, define the deterministic Jacobian constant
+\begin{align*}
+c_{r_0}(\boldsymbol{\lambda}):=\frac{1}{|V_H|}\sum_{a=1}^k\Bigl(&\sum_{x\in V_H}\frac{1}{2}\log\det\bigl(N_{B_{r_0}(C_x),\lambda_a}N_{B_{r_0}(C_x),\lambda_a}^\top\bigr)\\
+&- \frac{1}{2}\sum_{(x,y)\in\vec{E}_H}\frac{1}{2}\log\det\bigl(N_{B_{r_0}(e_{xy}),\lambda_a}N_{B_{r_0}(e_{xy}),\lambda_a}^\top\bigr)\Bigr),
+\end{align*}
+and define the Jacobian-adjusted radius-$r_0$ free energy $\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}(\widetilde{W}):=\mathcal{F}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}(\widetilde{W})-c_{r_0}(\boldsymbol{\lambda})$, where
+\[
+\mathcal{F}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}(\widetilde{W})
+:=\frac{1}{|V_H|}\sum_{x\in V_H}h_{\mathcal{H}_{B_{r_0}(C_x),\boldsymbol{\lambda}}}(\widetilde{W}_{B_{r_0}(C_{x,i})})
+-\frac{1}{2|V_H|}\sum_{(x,y)\in\vec{E}_H}h_{\mathcal{H}_{B_{r_0}(e_{xy}),\boldsymbol{\lambda}}}(\widetilde{W}_{B_{r_0}(e_{xy,i})}),
+\]
+with $\widetilde{W}$ equal to $(X+Z_{\boldsymbol{\lambda}})/\sqrt{2}$ on good indices and an independent copy of $Z_{\Gamma,\boldsymbol{\lambda}}$ on bad indices. Then
+\begin{equation}\label{eq:r0deficit}
+\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}\Bigl(\widetilde{\frac{X+Z_{\boldsymbol{\lambda}}}{\sqrt{2}}}\Bigr)
+\ge \widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}(Z_{\boldsymbol{\lambda}}) - N^{-\omega}
+= \widetilde{\mathcal{F}}_{\boldsymbol{\lambda},0}(Z_{\boldsymbol{\lambda}}) - N^{-\omega}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:IKeta}Fix $c=1/2$ in~\cite[Definitions~1.1 and~3.1]{HX26}, so $R=\lfloor\frac{1}{8}\log_{d_{\max}-1}N\rfloor$, $r=\lfloor R/50\rfloor$, and $\beta^r\le N^{-c_1}$ ($c_1=c_1(H,K)>0$). Let $I_K\subset\mathcal{S}$ be a compact union of intervals containing all coordinate projections of $K$. By~\cite[Proposition~2.1, Theorem~3.2, Theorem~1.3]{HX26}, let $\Omega_{\mathrm{ent},r_0}$ be the intersection of $\overline{\Omega}$, the local-law/delocalization event~\cite[eqs.~(3.6)--(3.7)]{HX26} (with $\varepsilon_*(z)\lesssim(\log N)^{3a}(\beta^r+(N\operatorname{Im}z)^{-1/2})$ uniformly on $I_K$), and $\mathcal{E}_{\mathrm{cnt},r_0}$ of \cref{prop:counting}; then $\Prob(\Omega_{\mathrm{ent},r_0}^c)\lesssim N^{-1/2}$. Choose $0<c_0<\min(\vartheta_{r_0}/4,c_1/2,1/8)$ and set $\eta:=N^{-c_0}$.
+
+\leavevmode\phantomsection\label{nt:Qa}Fix $G\in\Omega_{\mathrm{ent},r_0}$ and orthonormal $(u_1,\dots,u_k)\subset\mathcal{V}_{\mathrm{new}}$ with eigenvalues $\boldsymbol{\lambda}\in K$. Set $x_{a,v}:=\sqrt{M}\,u_a(v)$ and let $\zeta=(\zeta^1,\dots,\zeta^k)$ have independent components $\zeta^a\sim\mathcal{N}(0,Q_a)$ at the exact eigenvalues $\lambda_a$, with $Q_a:=\bar{\sigma}_{\lambda_a}^{-1}\operatorname{Im}(A_G-\lambda_a-i\eta)^{-1}$. \cref{prop:counting} applies.
+
+\emph{Step~1 (Vertical Stieltjes integration for $N^{-1}h(\zeta)$).} For each $a\in\{1,\dots,k\}$, since $\partial_t\log|s-\lambda_a-it|=\operatorname{Im}(s-\lambda_a-it)^{-1}$ and $\log|s-\lambda_a-iT|=\log T+O(T^{-2})$ uniformly for $|s|,|\lambda_a|\le d_{\max}$, integrating from $t=\eta$ to $T\to\infty$ gives
+\begin{equation}\label{eq:vertstieltjes}
+\begin{aligned}
+\frac{1}{M}\sum_{j=1}^M \log|\lambda_j(A_G)-\lambda_a-i\eta| &- \int_\R \log|s-\lambda_a-i\eta|\,d\mu_{\widetilde{H}}(s)\\
+&= -\int_\eta^\infty \bigl(\operatorname{Im}m_N(\lambda_a+it)-\operatorname{Im}m_{\widetilde{H}}(\lambda_a+it)\bigr)\,dt.
+\end{aligned}
+\end{equation}
+Splitting at $t=2d_{\max}$: on $[\eta,2d_{\max}]$,~\cite[Theorem~3.2 eq.~(3.7)]{HX26} bounds $|\operatorname{Im}m_N-\operatorname{Im}m_{\widetilde{H}}|\lesssim(\log N)^{3a}(\beta^r+(Nt)^{-1/2})$, whose integral is $O(N^{-c_1/2})$; on $[2d_{\max},\infty)$, the proof of~\cite[Proposition~3.5 eqs.~(3.10)--(3.12)]{HX26} compares $G(z)$ to the local radius-$r$ tree model on tree vertices (error $\lesssim\beta^r/t^3$) and bounds the $\le N^c$ non-tree vertices by $\lesssim N^{-1+c}/t^3$ (as the $|z|^{-1}$ and $|z|^{-2}$ Neumann terms agree identically at every vertex), giving $|Q^{\mathrm{ver}}-m^{\mathrm{ver}}|_\infty\lesssim(\beta^r+N^{-1+c})/t^3\lesssim\beta^r/t^3$ (using $N^{-1+c}\le\beta^{2r}$ from~\cite[\S3.1]{HX26}), whose integral is $O(N^{-c_1})$. Since $\lambda_a\in I_K$ stays at fixed distance from $A_H$ and $\mu_{\widetilde{H}}$ has bounded smooth density on $I_K$, $\int\log|s-\lambda_a-i\eta|\,d\mu_{\widetilde{H}}(s)=L_H(\lambda_a)+O(\eta)$. \leavevmode\phantomsection\label{nt:c2}Hence, with $c_2:=\min(c_0,c_1/2)$,
+\begin{equation}\label{eq:hzeta}
+\frac{1}{N}h(\zeta) = |V_H|\sum_{a=1}^k\Bigl(\frac{1}{2}\log\frac{2\pi e\eta}{\bar{\sigma}_{\lambda_a}} - L_H(\lambda_a)\Bigr) + O(N^{-c_2}).
+\end{equation}
+
+\emph{Step~2 (Exact 2-Markov property of $\zeta_{\widetilde{H}}$ and full-rank normal cancellation).} \leavevmode\phantomsection\label{nt:twoMarkov}For any finite subtree $\Gamma\subset\widetilde{H}$ and any edge $\{x,y\}\subset\Gamma$ splitting $\Gamma\setminus\{x,y\}$ into disjoint sets $\Gamma_1\setminus\{x\}$ and $\Gamma_2\setminus\{y\}$, the Schur complement inverse $G|_\Gamma(\lambda+i\eta)^{-1}=A_\Gamma-(\lambda+i\eta)I_\Gamma-\operatorname{diag}_{\partial\Gamma}(\sum_{\mathrm{out}}m_e)$ is supported on distance $\le 1$, and $D_\Gamma:=-\operatorname{Im}G|_\Gamma(\lambda+i\eta)^{-1}\succ 0$ is diagonal. Thus the precision matrix $S_\Gamma^{-1}=(G|_\Gamma^{-1})^*D_\Gamma^{-1}G|_\Gamma^{-1}$ of $\zeta_{\widetilde{H},\lambda}|_\Gamma\sim\mathcal{N}(0,\bar{\sigma}_\lambda^{-1}\operatorname{Im}G|_\Gamma(\lambda+i\eta))$ satisfies
+\begin{equation}\label{eq:2markov}
+(S_\Gamma^{-1})_{u,w}=\sum_{v\in\Gamma}\overline{(G|_\Gamma^{-1})_{v,u}}\,(D_\Gamma^{-1})_{v,v}\,(G|_\Gamma^{-1})_{v,w}=0\qquad \forall u\in\Gamma_1\setminus\{x\},\ \forall w\in\Gamma_2\setminus\{y\},
+\end{equation}
+since no $v\in\Gamma$ has distance $\le 1$ to both $u$ and $w$. Hence for every $\eta>0$, and in the limit $\eta\downarrow 0$, both $\zeta_{\widetilde{H},\lambda}$ and the Gaussian wave $Z_\lambda$ are \emph{exact 2-Markov} on $\widetilde{H}$.
+
+\leavevmode\phantomsection\label{nt:qGamma}For any $\Gamma\in\{B_{r_0}(C_x),B_{r_0}(e_{xy})\}$ with $q_\Gamma:=|\Gamma^\circ|$, the normal subspace $\mathcal{H}_{\Gamma,\lambda}^\perp$ is spanned by the $q_\Gamma$ rows of $N_{\Gamma,\lambda}=(A_\Gamma-\lambda)|_{\Gamma^\circ,\Gamma}$. We note $N_{\Gamma,\lambda}$ has full row rank $q_\Gamma$ for every $\lambda\in\R$: if $N_{\Gamma,\lambda}^\top v=0$ for $v\in\R^{\Gamma^\circ}$, extending $v$ by $0$ on $\partial\Gamma$ gives $(A_\Gamma-\lambda)v=0$ on $\Gamma$; evaluating at any boundary vertex adjacent to a leaf $u$ of the tree $\Gamma^\circ$ gives $v_u=0$, and peeling leaves inward forces $v\equiv 0$. Thus $U_\perp:=(N_{\Gamma,\lambda}N_{\Gamma,\lambda}^\top)^{-1/2}N_{\Gamma,\lambda}$ is an orthonormal basis of $\mathcal{H}_{\Gamma,\lambda}^\perp$ with $\|(N_{\Gamma,\lambda}N_{\Gamma,\lambda}^\top)^{-1}\|\le C_{H,K,r_0}$.
+
+On any good lifted ball $\Gamma_i\subset G$, $(A_G-\lambda_a)X_a=0$ on $\Gamma_i^\circ$ forces $(X_a+\zeta^a)_{\perp,\Gamma_i}=\zeta^a_{\perp,\Gamma_i}$ identically. By $(A_G-\lambda_a)\operatorname{Im}G_a=\eta\operatorname{Re}G_a$ and $(A_G-\lambda_a)\operatorname{Im}G_a(A_G-\lambda_a)=\eta I-\eta^2\operatorname{Im}G_a$ on $\Gamma_i^\circ$, the covariance of $\zeta^a|_{\Gamma_i}$ in $\mathcal{H}_{\Gamma,\lambda_a}\oplus\mathcal{H}_{\Gamma,\lambda_a}^\perp$ has $Q_{\parallel,\Gamma_i}=\Sigma_{\Gamma,\lambda_a}|_{\mathcal{H}_{\Gamma,\lambda_a}}+O(N^{-c_2})$, $Q_{\times,\Gamma_i}=O(\eta)$, and $Q_{\perp,\Gamma_i}=\frac{\eta}{\bar{\sigma}_{\lambda_a}}(N_{\Gamma,\lambda_a}N_{\Gamma,\lambda_a}^\top)^{-1}(I_{q_\Gamma}+O(\eta))$. Rescaling the normal coordinates in $\mathcal{H}_{\Gamma,\lambda_a}^\perp$ by $\eta^{-1/2}$ shifts both entropies by the identical constant $-\frac{1}{2}kq_\Gamma\log\eta$, transforms the normal block to $\bar{\sigma}_{\lambda_a}^{-1}(N_{\Gamma,\lambda_a}N_{\Gamma,\lambda_a}^\top)^{-1}(I_{q_\Gamma}+O(\eta))\succeq\kappa_0 I_{q_\Gamma}$, and transforms the cross block to $O(\eta^{1/2})$. In these fixed-dimension ($k|\Gamma|$) rescaled coordinates, every mixture component covariance lies in $[\kappa_0 I,\kappa_0^{-1}I]$ (since $\Sigma_{\Gamma,\lambda_a}|_{\mathcal{H}_{\Gamma,\lambda_a}}$ is uniformly positive definite on the $|\partial\Gamma|$-dimensional hyperplane $\mathcal{H}_{\Gamma,\lambda_a}$) and differs from the decoupled target covariance by at most $\varepsilon_0=O(N^{-c_2'})$. Applying~\cite[Lemma~4.3]{HHW26} on the good indices and swapping the $\le N^{-1/2}$ bad indices (where $\widetilde{(x+\zeta)}_\Gamma=\xi^{\mathrm{ref}}_\Gamma$ and $\widetilde{W}_\Gamma=Z_{\Gamma,\boldsymbol{\lambda}}$ are nondegenerate with $O_{H,K,k,r_0}(1)$ entropy) at mixture-entropy cost $O(N^{-1/2}\log N)$~\cite[\S4.4 Step~4]{HHW26} yields, \leavevmode\phantomsection\label{nt:c2p}with $c_2':=\min(c_2,c_0/2)>0$,
+\begin{equation}\label{eq:normsep}
+\begin{aligned}
+h\bigl(\widetilde{(x+\zeta)}_{\Gamma_i}\bigr)
+&= h_{\mathcal{H}_{\Gamma,\boldsymbol{\lambda}}}\bigl(\widetilde{(X+Z_{\boldsymbol{\lambda}})}_{\Gamma_i}\bigr)\\
+&\quad + \sum_{a=1}^k \frac{1}{2}\log\det\!\Bigl(\frac{2\pi e\eta}{\bar{\sigma}_{\lambda_a}}(N_{\Gamma,\lambda_a}N_{\Gamma,\lambda_a}^\top)^{-1}\Bigr)
++ O(N^{-c_2'}+N^{-1/2}\log N),
+\end{aligned}
+\end{equation}
+and the exact same rescaled formula with $X=0$ gives
+\begin{equation}\label{eq:normsepZ}
+\begin{aligned}
+h(\zeta_{\widetilde{H},\boldsymbol{\lambda}}|_\Gamma)
+&= h_{\mathcal{H}_{\Gamma,\boldsymbol{\lambda}}}(Z_{\Gamma,\boldsymbol{\lambda}})\\
+&\quad + \sum_{a=1}^k \frac{1}{2}\log\det\!\Bigl(\frac{2\pi e\eta}{\bar{\sigma}_{\lambda_a}}(N_{\Gamma,\lambda_a}N_{\Gamma,\lambda_a}^\top)^{-1}\Bigr)
++ O(\eta^{1/2}).
+\end{aligned}
+\end{equation}
+When $r_0=0$, $q_{C_x}=1$ with $N_{C_x,\lambda}N_{C_x,\lambda}^\top=d_x+\lambda^2$ and $q_{e_{xy}}=0$; substituting~\eqref{eq:normsep} and~\eqref{eq:hzeta} into~\eqref{eq:cntbound} and applying \cref{lem:bethe} eq.~\eqref{eq:bethe} gives $|V_H|\mathcal{F}_{\boldsymbol{\lambda},0}^{\mathrm{lift}}(\widetilde{X+Z_{\boldsymbol{\lambda}}})\ge |V_H|\mathcal{F}_{\boldsymbol{\lambda},0}(Z_{\boldsymbol{\lambda}})-O(N^{-\vartheta_0}\log N+N^{-c_2'})$.
+
+For general $r_0\ge 1$, because $\zeta_{\widetilde{H},\boldsymbol{\lambda}}$ is exact 2-Markov by~\eqref{eq:2markov} and typed-unimodular on ambient $\R^{k|\Gamma|}$, the ambient tree-entropy identity gives
+\begin{align*}
+\frac{1}{|V_H|}\sum_{x\in V_H}h(\zeta_{\widetilde{H},\boldsymbol{\lambda}}|_{B_{r_0}(C_x)})
+&- \frac{1}{2|V_H|}\sum_{(x,y)\in\vec{E}_H}h(\zeta_{\widetilde{H},\boldsymbol{\lambda}}|_{B_{r_0}(e_{xy})})\\
+&= \frac{1}{|V_H|}\sum_{x\in V_H}h(\zeta_{\widetilde{H},\boldsymbol{\lambda}}|_{C_x})
+- \frac{1}{2|V_H|}\sum_{(x,y)\in\vec{E}_H}h(\zeta_{\widetilde{H},\boldsymbol{\lambda}}|_{e_{xy}})\\
+&= \frac{1}{|V_H|N}h(\zeta) + O(N^{-c_2}).
+\end{align*}
+Inserting~\eqref{eq:normsepZ}, cancelling $\sum_{a=1}^k\frac{1}{2}\log\frac{2\pi e\eta}{\bar{\sigma}_{\lambda_a}}$ by Euler's formula $\sum_x|B_{r_0}(x)|-\sum_e|B_{r_0-1}(e)|=|V_H|$, and sending $\eta\downarrow 0$ yields $\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}(Z_{\boldsymbol{\lambda}})=\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},0}(Z_{\boldsymbol{\lambda}})$. Subtracting the identical normal-determinant sums in~\eqref{eq:normsep} and~\eqref{eq:normsepZ} from~\eqref{eq:cntbound} gives $\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}(\widetilde{X+Z_{\boldsymbol{\lambda}}})\ge\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}(Z_{\boldsymbol{\lambda}})-O(N^{-\vartheta_{r_0}}\log N+N^{-c_2'})$. Finally, by Euler's formula,
+\begin{align*}
+\sum_{x\in V_H}|\partial B_{r_0}(C_x)| &- \sum_{\{x,y\}\in E_H}|\partial B_{r_0}(e_{xy})|\\
+&= \Bigl(\sum_x|B_{r_0}(C_x)|-\sum_e|B_{r_0}(e)|\Bigr)-\Bigl(\sum_x|B_{r_0}(x)|-\sum_e|B_{r_0-1}(e)|\Bigr)\\
+&= |V_H|-|V_H|=0,
+\end{align*}
+so $\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}$ is dilation-invariant, giving~\eqref{eq:r0deficit}. At $r_0=0$, the true dilated field $(X+Z_{\boldsymbol{\lambda}})/\sqrt{2}$ and the bad-index-swapped field $\widetilde{X+Z_{\boldsymbol{\lambda}}}/\sqrt{2}$ both lie in $\mathcal{H}_{C_x,\boldsymbol{\lambda}}$ (since $(A_G-\lambda_a)X_a=0$ holds at every vertex, whether or not $B_2((x,i))$ is a tree) and differ only on the fraction $O(N^{-1/2})$ of bad indices, where delocalization gives $|X|\le(\log N)^C$; hence by the mixture-entropy bounds~\cite[\S4.4 Step~4]{HHW26}, $\mathcal{F}_{\boldsymbol{\lambda},0}^{\mathrm{lift}}((X+Z_{\boldsymbol{\lambda}})/\sqrt{2})=\mathcal{F}_{\boldsymbol{\lambda},0}^{\mathrm{lift}}(\widetilde{X+Z_{\boldsymbol{\lambda}}}/\sqrt{2})+O(N^{-1/2}\log N)=\mathcal{F}_{\boldsymbol{\lambda},0}^{\mathrm{lift}}(\widetilde{X+Z_{\boldsymbol{\lambda}}})+O(N^{-1/2}\log N)$, which gives (via \cref{lem:fisher}(2) eq.~\eqref{eq:DeltaF} at $r_0=0$) $0\le\Delta_{1/2}^{\mathrm{lift}}\le N^{-\omega}$.
+\end{proof}
+
+\section{Two-stage chaos bootstrap and full-tree $W_2$ Gaussianity}\label{sec:bootstrap}
+
+\begin{proposition}[Taylor approximation of $\Delta_s^{\mathrm{lift}}$ without identity covariance]\label{prop:taylor}
+Let $\boldsymbol{\mu}=(\mu_x)_{x\in V_H}$ be an edge-consistent tuple on $(E_x)_{x\in V_H}$ with $\E[Y(x)]=0$, $\E[|Y(x)|^2]\le M_0$, and $|Y(x)|\le B$ a.s.\ ($B\ge 2$). Then \leavevmode\phantomsection\label{nt:gchaos}$u_{x,s}=\sum_{j\ge 2}s^{j/2}g_{x,j}$ ($g_{x,1}=0$) with full chaos tuples $\boldsymbol{g}_2=(g_{x,2})_{x\in V_H}$ and $\boldsymbol{g}_4=(g_{x,4})_{x\in V_H}$, and there exist $c,C>0$ depending only on $H,I,k,M_0$ such that for all $0<s\le cB^{-2}$,
+\begin{equation}\label{eq:taylor}
+\|u_{x,s}-sg_{x,2}\|_{L^3(\gamma_{E_x})}\le C B s^{3/2},\qquad
+\Bigl|\Delta_s^{\mathrm{lift}}-\frac{1}{2}Q^{\mathrm{lift}}(\boldsymbol{u}_s)\Bigr|\le C\bigl(s^3\|\boldsymbol{g}_2\|_2^3+B^3 s^{9/2}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:rmehler}Write $r=\sqrt{s}$ and $f_{x,s}(z)=\E[K(r;Y(x),z)]$ with the Mehler kernel $K(r;y,z)$. At $r=0$, $\E[\partial_r K]=z\cdot\E[Y(x)]=0$ and $\frac{1}{2}\E[\partial_r^2 K]=\frac{1}{2}(z^\top(\Cov(Y(x))-I)z-\Tr(\Cov(Y(x))-I))=g_{x,2}(z)$. By Taylor's theorem, $u_{x,s}(z)-sg_{x,2}(z)=\frac{1}{2}\E\int_0^r (r-t)^2\partial_t^3 K(t;Y(x),z)\,dt$. By the Mehler third-derivative bound $\|\partial_t^3 K(t;y,\cdot)\|_{L^3(\gamma_{E_x})}\le C(1+|y|^3)$ for $0\le t\le r\le(4B)^{-1}$~\cite[\S5.1 Step~2]{HHW26}, Minkowski's inequality and $\E|Y(x)|^3\le B\E|Y(x)|^2\le M_0 B$ yield $\|u_{x,s}-sg_{x,2}\|_3\le CBs^{3/2}$. Equivalence of norms on the finite-dimensional 2nd chaos gives $\|g_{x,2}\|_3\le C\|g_{x,2}\|_2$, and $|(1+t)\log(1+t)-t-\frac{1}{2}t^2|\le C|t|^3$ ($t\ge -1$) together with $\|C_{xy}u_{x,s}\|_3\le\|u_{x,s}\|_3$ gives~\eqref{eq:taylor}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:A}, \cref{thm:B}, and \cref{thm:C}(1)]
+Every degree-4 mixed star moment in~\eqref{eq:thmC1} involves at most four eigenvectors, so proving the simultaneous bound for all orthonormal tuples of size $k\in\{1,2,3,4\}$ immediately establishes \cref{thm:C}(1) for every fixed $k\ge 1$. Work on the intersection of $\Omega_{\mathrm{ent},0}$ ($k\in\{1,2,3,4\}$) and the delocalization event of~\cite[Theorem~1.3]{HX26}, holding with probability $1-O(N^{-b})$. For any orthonormal $(u_1,\dots,u_k)\subset\mathcal{V}_{\mathrm{new}}$ with eigenvalues in $I^k$ (resp.\ $K$):
+\begin{enumerate}
+\item Since $u_a\in\mathcal{V}_{\mathrm{new}}$, $\sum_{i=1}^N u_a(x,i)=0$ for every $x\in V_H$, forcing $\E[Y(x)]=0$ and $\boldsymbol{g}_1\equiv 0$.
+\item Since $\|u_a\|_2^2=1$, $\E_i[|X_{x,a}|^2]\le |V_H|$, so $\E_i[|Y(x)|^2]\le M_0(H,I,k)$ and $\|\boldsymbol{g}_2\|_2\le C_0(H,I,k)$ (independent of $N$), while delocalization gives \leavevmode\phantomsection\label{nt:Bboot}$|Y(x)|\le B:=C(\log N)^C$. Moreover, unit normalization $\sum_{x\in V_H}\alpha_x(u_a)=1$ and orthogonality $\langle u_a,u_b\rangle=0$ ($a\neq b$) directly place every diagonal block $\boldsymbol{g}_2^{(aa)}$ in $\mathcal{N}_{\lambda_a}$ (since $\sum_x\frac{\operatorname{Im}G_{xx}(\lambda_a)}{\bar{\sigma}_{\lambda_a}}(S_x^{(aa)})_{0,0}=|V_H|\sum_x\alpha_x(u_a)-|V_H|=0$) and every off-diagonal block $\boldsymbol{g}_2^{(ab)}$ in $\mathcal{N}_{\lambda_a,\lambda_b}$ (since the weighted sum equals $|V_H|\langle u_a,u_b\rangle=0$).
+\item \emph{(\cref{thm:A} and \cref{thm:C}(1): $I\subset\mathcal{S}$, $0\notin I$ if $H$ is bipartite, $I^2\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$ for $k\ge 2$.)} By \cref{lem:chaos2}, $Q^{\mathrm{lift}}(\boldsymbol{g}_2)\ge\kappa_2\|\boldsymbol{g}_2\|_2^2$ uniformly on all diagonal and cross blocks. Combining \cref{prop:deficit}(1) (\leavevmode\phantomsection\label{nt:epsboot}$\Delta_{1/2}^{\mathrm{lift}}\le\varepsilon:=N^{-\omega}$), monotonicity (\cref{lem:fisher}(2)), nonnegativity on all chaoses (\cref{lem:fisher}(3)), coercivity on chaoses~2 and~4 (\cref{lem:chaos2,lem:chaos3}), and~\eqref{eq:taylor},
+\begin{equation}\label{eq:boot}
+\frac{\kappa_2}{2}s^2\|\boldsymbol{g}_2\|_2^2 + \frac{\kappa_4}{2}s^4\|\boldsymbol{g}_4\|_2^2 \le \varepsilon + Cs^3\|\boldsymbol{g}_2\|_2^3 + CB^3 s^{9/2}.
+\end{equation}
+Choosing \leavevmode\phantomsection\label{nt:s0boot}$s_0:=\min(cB^{-2},\kappa_2/(4CC_0))$ ensures $Cs\|\boldsymbol{g}_2\|_2\le\kappa_2/4$ for $0<s\le s_0$, so absorbing $\frac{\kappa_2}{4}s^2\|\boldsymbol{g}_2\|_2^2$ on the left leaves $\frac{\kappa_2}{4}s^2\|\boldsymbol{g}_2\|_2^2+\frac{\kappa_4}{2}s^4\|\boldsymbol{g}_4\|_2^2\le\varepsilon+CB^3 s^{9/2}$. Setting $s=(\varepsilon/B^3)^{2/9}\le s_0$ (for large $N$) yields
+\begin{equation}\label{eq:g2bound}
+\|\boldsymbol{g}_2\|_2 \le C'B^{2/3}\varepsilon^{5/18}\le C'(\log N)^C N^{-5\omega/18},
+\end{equation}
+proving \cref{thm:A} (and controlling the entire star covariance, including neighbor--neighbor entries) for any $0<\chi<5\omega/18$. Substituting~\eqref{eq:g2bound} back into $Cs^3\|\boldsymbol{g}_2\|_2^3$ at the same $s$ gives $s^3\|\boldsymbol{g}_2\|_2^3\le C\varepsilon^{3/2}\ll\varepsilon$, so~\eqref{eq:boot} yields
+\begin{equation}\label{eq:g4bound}
+\|\boldsymbol{g}_4\|_2 \le C'' B^{4/3}\varepsilon^{1/18}\le C''(\log N)^C N^{-\omega/18},
+\end{equation}
+proving \cref{thm:C}(1) for any $0<\chi<\omega/18$.
+\item \emph{(\cref{thm:B} on arbitrary compact $K\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$, including a zero coordinate on balanced bipartite $H$.)} Decompose $\boldsymbol{g}_2=\boldsymbol{g}_2^{(11)}+\boldsymbol{g}_2^{(22)}+\boldsymbol{g}_2^{(12)}$ orthogonally into its two diagonal blocks and cross block. By \cref{lem:fisher}(3), $Q^{\mathrm{lift}}(\boldsymbol{g}_2)=Q^{\mathrm{lift}}(\boldsymbol{g}_2^{(11)})+Q^{\mathrm{lift}}(\boldsymbol{g}_2^{(22)})+Q^{\mathrm{lift}}(\boldsymbol{g}_2^{(12)})$ with nonnegative diagonal terms, and \cref{lem:chaos2}(2) gives $Q^{\mathrm{lift}}(\boldsymbol{g}_2^{(12)})\ge\kappa_2^{\mathrm{off}}\|\boldsymbol{g}_2^{(12)}\|_2^2$ uniformly on $K$. Dropping the nonnegative diagonal terms and using $\|\boldsymbol{g}_2\|_2\le C_0$ in $Cs^3\|\boldsymbol{g}_2\|_2^3$ gives $\frac{1}{2}\kappa_2^{\mathrm{off}}s^2\|\boldsymbol{g}_2^{(12)}\|_2^2\le\varepsilon+CC_0^3 s^3+CB^3 s^{9/2}$ for $0<s\le cB^{-2}$. Taking $s=\varepsilon^{1/3}=N^{-\omega/3}$ yields $\|\boldsymbol{g}_2^{(12)}\|_2\le C'' N^{-\omega/6}$, proving \cref{thm:B} for every $0<\chi<\omega/6$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:C}(2)]
+Suppose~\eqref{eq:thmC2} fails for some fixed $R_0\ge 1$. Along a subsequence $N_m\to\infty$, we obtain realizations $G_{N_m}\in\Omega_{\mathrm{ent},R_0}$ and orthonormal new $k$-tuples $(u_1^{(m)},\dots,u_k^{(m)})$ with $\max_a|\lambda_a^{(m)}-E|\le\delta_{N_m}\to 0$ such that $\max_x W_2(\Law_i(\widehat{X}_{B_{R_0}((x,i))}^{(m)}),\Law(Z_{B_{R_0}(x),E}^{(k)}))\ge\varepsilon_0>0$, while \cref{thm:A,thm:B}, \cref{thm:C}(1), and \cref{prop:deficit} (for all $r_0\le R_0$) hold on $G_{N_m}$. Since non-tree indices (where $B_{R_0}((x,i))$ is not a tree) have probability at most $C_{H,R_0}N_m^{-1/2}\to 0$ and zero field value, and the remaining bad indices of \cref{prop:deficit} likewise have probability $O(N_m^{-1/2})$ with $|\widehat{X}|\le(\log N_m)^C$ by delocalization, replacing all bad indices by an independent copy of $Z_{\Gamma,\boldsymbol{\lambda}^{(m)}}$ produces a law at squared $W_2$ distance $O(N_m^{-1/2}(\log N_m)^{2C})$ from the original, and hence shifts the law by $O(N_m^{-1/4}(\log N_m)^C)\to 0$ in $W_2$. By \cref{thm:C}(1), $\sup_m\E_i[|\widehat{X}_v^{(m)}|^4]\le C$ at every vertex of $B_{R_0}(x)$, giving tightness and uniform integrability of second moments. Passing to an arbitrary weakly convergent subsequence, the ball laws converge to a process $\Phi\sim\boldsymbol{\mu}$ on $\R^{k\times V(\widetilde{H})}$ that is typed-unimodular (each $\sigma_{xy}$ preserves $\Unif[N_m]$), satisfies $(A_{\widetilde{H}}-E)\Phi=0$, has mean $0$ and full star covariance $\Sigma_{x,E}^{(k)}$ by~\eqref{eq:g2bound}, and satisfies $\E[|\Phi_v|^4]\le C$.
+
+\emph{Step~1 (Star Gaussianity from zero projected Fisher deficit).} Fix $s=1/2$. For each $x\in V_H$, the Lebesgue density $p_m(z)=(2\pi(1-s))^{-d_x k/2}\E[\exp(-|z-\sqrt{s}\,Y^{(m)}(x)|^2/(2(1-s)))]$ converges pointwise to $p$, satisfies $p_m\le C_0$ and $\log p_m(z)\ge -C_1-C_2|z|^2$, so $|p_m\log p_m|\le C_3(1+|z|^2)p_m$. Since $\sup_m\int|z|^4 p_m(z)\,dz\le C$, uniform integrability yields $h(p_m)\to h(p)$ and $\Delta_{1/2}^{\mathrm{lift}}(\boldsymbol{\mu})=\lim_{m\to\infty}\Delta_{1/2}^{\mathrm{lift}}(\boldsymbol{\mu}^{(m)})=0$.
+
+By \cref{lem:fisher}(2), $\Delta_s^{\mathrm{lift}}(\boldsymbol{\mu})\equiv 0$ on $(0,1/2]$. Differentiating along the Ornstein--Uhlenbeck flow at $s=1/4$ via de~Bruijn's identity and \cref{lem:fisher}(1) forces $\partial_v h_x(z)=\partial_v\log f_{xy,1/4}(P_{xy}z)$ for all $(x,y)\in\vec{E}_H$ and $v\in V_{xy}$, where \leavevmode\phantomsection\label{nt:hx}$h_x:=\log f_{x,1/4}\in C^\infty(E_x)$. Differentiating gives $\nabla^2 h_x(z)[(I-P_{xy})u,P_{xy}v]=0$ and $\nabla^3 h_x(z)[(I-P_{xy})u,P_{xy}v,w]=0$. By \cref{lem:chaos3}(1), $\nabla^3 h_x(z)$ vanishes whenever any argument lies in $U_x$. Since $\nabla^2 h_x(z)$ commutes with every $P_{xy}$, $\partial^2 h_x/(\partial z_{\mathrm{scal}}\partial z_{\mathrm{trans}})\equiv 0$ (splitting $h_x(z)=\phi_x(z_{\mathrm{scal}})+\psi_x(z_{\mathrm{trans}})$) and $\nabla^2\psi_x$ acts as a constant symmetric matrix $\Lambda_x$ on $U_x$. Integrating twice on $U_x$ shows that under $f_{x,1/4}d\gamma_{E_x}$, $z_{\mathrm{trans}}$ is independent of $z_{\mathrm{scal}}$ and Gaussian with density proportional to $\exp(\ell_x\cdot u+\frac{1}{2}\langle u,(\Lambda_x-I)u\rangle)$. Because $\sqrt{1/4}\,Y(x)+\sqrt{3/4}\,G_x$ has mean $0$ and covariance $I_{E_x}$, we get $\ell_x=0$ and $\Lambda_x=0$. Thus $f_{x,1/4}$ depends only on $z_{\mathrm{scal}}\in S_x$, so $f_{xy,1/4}=f_{x,1/4}$ and $0=\Delta_{1/4}^{\mathrm{lift}}(\boldsymbol{\mu})=\sum_x(1-d_x/2)\Ent(f_{x,1/4})$. Since $d_x\ge 3$, $\Ent(f_{x,1/4})=0$, so $f_{x,1/4}\equiv 1$, and dividing characteristic functions by $\exp(-\frac{3}{8}|\xi|^2)$ gives $\mu_x=\gamma_{E_x}$ for every $x\in V_H$. Thus every radius-1 star marginal of $\Phi$ equals that of $Z_E^{(k)}$.
+
+\emph{Step~2 (Upgrade to arbitrary radius $R_0\ge 1$ via direct coarea chain rule and 2-Markov entropy sandwich).} \leavevmode\phantomsection\label{nt:tildePhi}Let $\Psi^E\sim\Law(Z_E^{(k)})$ be independent of $\Phi$, and set $\tilde{\Phi}:=(\Phi+\Psi^E)/\sqrt{2}\sim\boldsymbol{\mu}_{1/2}$. For any finite subtree $\Gamma\subset\widetilde{H}$, $\tilde{\Phi}|_\Gamma$ has a strictly positive smooth density on $\mathcal{H}_{\Gamma,E}^k$ with finite intrinsic entropy. Define
+\[
+\tilde{h}(\Gamma):=h_{\mathcal{H}_{\Gamma,E}^k}(\tilde{\Phi}|_\Gamma)-\frac{k}{2}\log\det\bigl(N_{\Gamma,E}N_{\Gamma,E}^\top\bigr)
+\]
+(with determinant $1$ if $\Gamma^\circ=\varnothing$), so that
+\[
+\widetilde{\mathcal{F}}_{E,r_0}(\boldsymbol{\mu}_{1/2})=\frac{1}{|V_H|}\sum_x\tilde{h}(B_{r_0}(C_x))-\frac{1}{2|V_H|}\sum_{(x,y)}\tilde{h}(B_{r_0}(e_{xy})).
+\]
+
+\leavevmode\phantomsection\label{nt:coarea}Let $C\subset U$ be nested finite subtrees with $A:=U\setminus C$ such that every vertex in $U^\circ\setminus C^\circ$ has all its neighbors in $U$ and $N_A:=N_{U,E}|_{U^\circ\setminus C^\circ,A}$ has full row rank (true at every shell step below since each $v\in U^\circ\setminus C^\circ$ has $d_v-1\ge 2$ disjoint children in $A$, making the rows of $N_A$ pairwise orthogonal). Writing $N_{U,E}=\bigl(\begin{smallmatrix}0&N_{C,E}\\N_A&N_{U,C}\end{smallmatrix}\bigr)$ in orthonormal bases $\R^A=(\ker N_A)\oplus(\ker N_A)^\perp$ and $\R^C=\mathcal{H}_{C,E}\oplus\mathcal{H}_{C,E}^\perp$ yields $\bigl(\begin{smallmatrix}0&0&0&B_C\\0&B_A&D&E'\end{smallmatrix}\bigr)$ with invertible square blocks $|\det B_C|=\sqrt{\det(N_C N_C^\top)}$ and $|\det B_A|=\sqrt{\det(N_A N_A^\top)}$. Hence $\mathcal{H}_{U,E}=\{(x_1,-B_A^{-1}Dx_3,x_3,0):x_1\in\ker N_A,\,x_3\in\mathcal{H}_{C,E}\}$, so the projection $\pi_C:\mathcal{H}_{U,E}\to\mathcal{H}_{C,E}$ has fiber $F_U(x_C)=\{x_A:N_A x_A+N_{U,C}x_C=0\}$ and exact linear Jacobian
+\[
+\operatorname{Jac}(\pi_C)=\det\bigl(I+B_A^{-1}DD^\top(B_A^{-1})^\top\bigr)^{-1/2}
+=\sqrt{\frac{\det(N_{C,E}N_{C,E}^\top)\det(N_A N_A^\top)}{\det(N_{U,E}N_{U,E}^\top)}},
+\]
+by the Schur complement of $B_C B_C^\top$ in $N_U N_U^\top$. The linear coarea formula on $\mathcal{H}_{U,E}^k$ gives $\tilde{h}(U)-\tilde{h}(C)=h_{F_U^k}(\tilde{\Phi}|_A\mid\tilde{\Phi}|_C)-\frac{k}{2}\log\det(N_A N_A^\top)$.
+
+Applying this twice for any $r_0\ge 1$:
+\begin{itemize}
+\item \emph{Edge step:} \leavevmode\phantomsection\label{nt:edgestep}For $\{x,y\}\in E_H$, with $C=B_{r_0-1}(e_{xy})$, $U=B_{r_0-1}(C_x)$, $V_y:=B_{r_0-1}(C_y)$, $W:=B_{r_0}(e_{xy})=A\sqcup C\sqcup B$, block-diagonality $N_{A\sqcup B}=\operatorname{diag}(N_A,N_B)$ and $F_W=F_U\times F_{V_y}$ cancel all $\log\det$ terms identically, giving
+\begin{align*}
+I_{\mathrm{edge}}(\boldsymbol{\mu}_{1/2};x,y,r_0)
+&:= I(\tilde{\Phi}|_A;\tilde{\Phi}|_B\mid\tilde{\Phi}|_C)\\
+&= \tilde{h}(B_{r_0-1}(C_x))+\tilde{h}(B_{r_0-1}(C_y))-\tilde{h}(B_{r_0-1}(e_{xy}))-\tilde{h}(B_{r_0}(e_{xy}))\ge 0.
+\end{align*}
+\item \emph{Star step:} \leavevmode\phantomsection\label{nt:starstep}For $x\in V_H$, with $C':=B_{r_0-1}(C_x)$, $U_y:=B_{r_0}(e_{xy})$, $A_y:=U_y\setminus C'$, $W':=B_{r_0}(C_x)=C'\sqcup\bigsqcup_{y\sim x}A_y$, block-diagonality cancels all $\log\det$ terms identically, giving
+\begin{align*}
+I_{\mathrm{star}}(\boldsymbol{\mu}_{1/2};x,r_0)
+&:= \sum_{y\sim x}h_{F_{U_y}^k}(\tilde{\Phi}|_{A_y}\mid\tilde{\Phi}|_{C'})-h_{\prod_y F_{U_y}^k}\bigl((\tilde{\Phi}|_{A_y})_{y\sim x}\mid\tilde{\Phi}|_{C'}\bigr)\\
+&= \sum_{y\sim x}\tilde{h}(B_{r_0}(e_{xy}))-(d_x-1)\tilde{h}(B_{r_0-1}(C_x))-\tilde{h}(B_{r_0}(C_x))\ge 0.
+\end{align*}
+\end{itemize}
+Summing the star step over $x\in V_H$ and the edge step over $\{x,y\}\in E_H$ (using typed unimodularity) cancels all intermediate terms and yields
+\begin{equation}\label{eq:coareasandwich}
+\widetilde{\mathcal{F}}_{E,r_0-1}(\boldsymbol{\mu}_{1/2})-\widetilde{\mathcal{F}}_{E,r_0}(\boldsymbol{\mu}_{1/2})
+= \frac{1}{|V_H|}\sum_{x\in V_H}\Bigl[I_{\mathrm{star}}(\boldsymbol{\mu}_{1/2};x,r_0)+\frac{1}{2}\sum_{y\sim x}I_{\mathrm{edge}}(\boldsymbol{\mu}_{1/2};x,y,r_0)\Bigr]\ge 0,
+\end{equation}
+with equality for all $r_0\ge 1$ iff $\boldsymbol{\mu}_{1/2}$ is 2-Markov. On the other hand, passing to the limit $m\to\infty$ in \cref{prop:deficit}(2) eq.~\eqref{eq:r0deficit} (using the uniform fourth-moment bound and nondegenerate bad-index replacements $Z_{\Gamma,\boldsymbol{\lambda}^{(m)}}$, plus continuity of $\mathcal{H}_{\Gamma,\boldsymbol{\lambda}^{(m)}}\to\mathcal{H}_{\Gamma,E}$ and $c_{r_0}(\boldsymbol{\lambda}^{(m)})\to c_{r_0}(E)$) gives $\widetilde{\mathcal{F}}_{E,r_0}(\boldsymbol{\mu}_{1/2})\ge\widetilde{\mathcal{F}}_{E,0}(\Psi^E)=\widetilde{\mathcal{F}}_{E,0}(\boldsymbol{\mu}_{1/2})$ (where equality at $r_0=0$ holds by Step~1). Combining with~\eqref{eq:coareasandwich} forces $I_{\mathrm{star}}(\boldsymbol{\mu}_{1/2};x,r_0)=I_{\mathrm{edge}}(\boldsymbol{\mu}_{1/2};x,y,r_0)=0$ for all $x,y$ and all $r_0\ge 1$. Vanishing of these conditional mutual informations states precisely the level-by-level conditional-independence tree-gluing relations that uniquely determine every ball marginal $B_{R_0}(x)$ inductively from the radius-1 star marginals, and $\Psi^E$ satisfies the identical conditional-independence gluings by~\eqref{eq:2markov} (sending $\eta\downarrow 0$). Since both $\boldsymbol{\mu}_{1/2}$ and $\Psi^E$ have identical radius-1 star marginals (Step~1), $\boldsymbol{\mu}_{1/2}=\Law(\Psi^E)$ on every finite ball $B_{R_0}(x)$. Dividing characteristic functions on $B_{R_0}(x)$ by $\exp(-\frac{1}{4}\xi^\top\Sigma_{B_{R_0}(x)}\xi)$ gives $\boldsymbol{\mu}|_{B_{R_0}(x)}=\Law(Z_{B_{R_0}(x),E}^{(k)})$, and uniform integrability of second moments upgrades this to $W_2$ convergence, contradicting $\varepsilon_0>0$.
+\end{proof}
+
+\section{Non-regular single-edge-fiber switching and bulk $\mathrm{Sine}_1$ universality}\label{sec:sine1}
+
+Fix any regular bulk energy $E\in\mathcal{S}$ (with $E\neq 0$ if $H$ is bipartite). By \cref{lem:chaos2}(2), $(E,E)\notin\mathcal{E}_H^{\mathrm{ETH}}$; since $\mathcal{E}_H^{\mathrm{ETH}}$ is closed in $\mathcal{S}^2$, choose compact bulk intervals $I_0\subset\operatorname{int}(I)\subset\mathcal{S}$ with $E\in\operatorname{int}(I_0)$, $0\notin I$ whenever $H$ is bipartite, and $I\times I\subset\mathcal{S}^2\setminus\mathcal{E}_H^{\mathrm{ETH}}$. Fix any single undirected base edge $e=\{x,y\}\in E_H$ (without assuming $d_x=d_y$ or $\rho_x(E)=\rho_y(E)$).
+
+\leavevmode\phantomsection\label{nt:microloc}Take $\bar{a}_E+i\bar{\sigma}:=m_{\widetilde{H}}(E+i0)$ ($\bar{\sigma}=\pi\rho_{\widetilde{H}}(E)>0$), with $M=|V_H|N$, and
+\begin{align*}
+z_N(w)&:=E+\frac{w}{M\bar{\sigma}},&\quad
+x_j&:=M\bar{\sigma}(\lambda_j-E),\\
+m_N^{\mathrm{new}}(z)&:=\frac{1}{M}\sum_{j\in\mathrm{new}}\frac{1}{\lambda_j-z},&\quad
+s_N(w)&:=\frac{m_N^{\mathrm{new}}(z_N(w))-\bar{a}_E}{\bar{\sigma}},
+\end{align*}
+so $\mu_N^{\mathrm{new}}=\sum_{j\in\mathrm{new}}\delta_{x_j}$. \leavevmode\phantomsection\label{nt:UNPnew}Conditionally on $G\in\mathcal{G}_N(H)$, sample two independent uniform indices $i_1,i_2\in[N]$, yielding two lifted edges of type $e$: $(v_1,v_2):=((x,i_1),(y,\sigma_{xy}(i_1)))$ and $(v_3,v_4):=((x,i_2),(y,\sigma_{xy}(i_2)))$. Let $U_N:=(e_{v_1},e_{v_2},e_{v_3},e_{v_4})\in\R^{M\times 4}$, let $P_{\mathrm{new}}:\R^M\to\mathcal{V}_{\mathrm{new}}$ be orthogonal projection, and define
+\begin{equation}\label{eq:MN}
+\begin{aligned}
+M_N(z)&:=U_N^\top(A_G-z)^{-1}P_{\mathrm{new}}U_N=\frac{1}{M}\sum_{j\in\mathrm{new}}\frac{y_{j,N}y_{j,N}^\top}{\lambda_j-z},\qquad
+y_{j,N}:=\sqrt{M}\,U_N^\top u_j,\\
+M_N(w)&:=M_N(z_N(w))=\bar{\sigma}\sum_{j\in\mathrm{new}}\frac{y_{j,N}y_{j,N}^\top}{x_j-w}.
+\end{aligned}
+\end{equation}
+\leavevmode\phantomsection\label{nt:switchmat}Define the $4\times 4$ switching matrices
+\[
+\Pi:=\begin{pmatrix}1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0\end{pmatrix},\qquad
+J:=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+\Delta:=\Pi J\Pi - J = \begin{pmatrix}0&-1&0&1\\-1&0&1&0\\0&1&0&-1\\1&0&-1&0\end{pmatrix}.
+\]
+Accept the switch on $\mathcal{A}_N:=\{i_1\neq i_2\}$ ($\Prob(\mathcal{A}_N^c)=1/N$): replace $\sigma_{xy}$ by $\tilde{\sigma}_{xy}:=\sigma_{xy}\circ(i_1\;i_2)$, yielding $\tilde{G}\in\mathcal{G}_N(H)$ with switched edges $(v_1,v_4),(v_3,v_2)$ and $\tilde{U}_N=U_N\Pi$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_sine1_switching.pdf}
+\caption{Single-edge-fiber switching and bulk $\mathrm{Sine}_1$ universality (\cref{lem:switchalg,thm:D}). (a)~Switching two sampled lifted edges of type $e=\{x,y\}$ preserves the fibers $V_x,V_y$ and annihilates $\mathcal{V}_{\mathrm{old}}$ identically. (b)~Empirical bulk consecutive spacing-ratio density across eight random lifts ($N=70$) of the non-regular base graph $K_5-e$ compared with the GOE $\mathrm{Sine}_1$ Wigner surmise and the Poisson law.}
+\label{fig:sine1_switch}
+\end{figure}
+
+\begin{lemma}[Exact new-spectrum switching, universal tree identity, and non-regular rotation]\label{lem:switchalg}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact invariance and annihilation of $\mathcal{V}_{\mathrm{old}}$)} On $\mathcal{A}_N$, the involution $(G,(i_1,i_2))\leftrightarrow(\tilde{G},(i_1,i_2))$ preserves the uniform law on $\mathcal{G}_N(H)\times[N]^2$, and $A_{\tilde{G}}-A_G=U_N\Delta U_N^\top$ annihilates $\mathcal{V}_{\mathrm{old}}$ identically. Hence the old restriction $A_{\tilde{G}}|_{\mathcal{V}_{\mathrm{old}}}=A_G|_{\mathcal{V}_{\mathrm{old}}}\cong A_H$ is preserved, and for every $z\in\C\setminus\R$,
+\begin{equation}\label{eq:switchid}
+\begin{aligned}
+(I_4+M_N(z)\Delta)\Pi\tilde{M}_N(z)\Pi &= M_N(z),\\
+\frac{\det(A_{\tilde{G}}|_{\mathcal{V}_{\mathrm{new}}}-z)}{\det(A_G|_{\mathcal{V}_{\mathrm{new}}}-z)} &= \det(I_4+M_N(z)\Delta),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:sdiff}
+\begin{aligned}
+\tilde{s}_N(w)-s_N(w) &= -\partial_w\log\det(I_4+M_N(w)\Delta),\\
+|\tilde{m}_N^{\mathrm{new}}(z)-m_N^{\mathrm{new}}(z)| &\le \frac{2\pi}{M|\operatorname{Im}z|},\qquad
+|\tilde{s}_N(w)-s_N(w)| \le \frac{2\pi}{|\operatorname{Im}w|}.
+\end{aligned}
+\end{equation}
+\item \emph{(Universal non-regular tree quadratic identity)} \leavevmode\phantomsection\label{nt:A4S4}Set $A_2:=\operatorname{Re}G|_{xy}(E+i0)$, $S_2:=\operatorname{Im}G|_{xy}(E+i0)\succ 0$, $A_4:=A_2\oplus A_2$, $S_4:=S_2\oplus S_2$, and $R(H):=(I_4+H\Delta)\Pi H\Pi-H$. Then for every $s\in\C$,
+\begin{equation}\label{eq:bridge}
+R(A_4+sS_4) = \det(S_2)(s^2+1)\Delta,\qquad
+\det(S_2)=\frac{(\operatorname{Im}m_{xy}(E))(\operatorname{Im}m_{yx}(E))}{|1-m_{xy}(E)m_{yx}(E)|^2}>0.
+\end{equation}
+\item \emph{(Non-regular unreversed block rotation)} \leavevmode\phantomsection\label{nt:Z0D0}Let $Z_0:=\bigl(\begin{smallmatrix}0&-I_2\\I_2&0\end{smallmatrix}\bigr)$, $\widehat{Z}_0:=\Pi Z_0\Pi$, $O_\theta:=e^{\theta Z_0}$, $\widehat{O}_\theta:=e^{\theta\widehat{Z}_0}=\Pi O_\theta\Pi$, and $D_0:=\frac{1}{2}[\widehat{Z}_0,J]$. Then $O_\theta$ is orthogonal and commutes with every block-diagonal $M_2\oplus M_2$ (in particular $J,A_4,S_4$, even when $\rho_x(E)\neq\rho_y(E)$); $\widehat{Z}_0 J=-J\widehat{Z}_0$, so $D_0=\widehat{Z}_0 J=\bigl(\begin{smallmatrix}0&B\\B^\top&0\end{smallmatrix}\bigr)$ with $B=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ is real symmetric, satisfies $[D_0,\widehat{Z}_0]=2J$, $\Tr(D_0(M_2\oplus M_2))=0$, and $\Tr(D_0(M_2\oplus M_2)D_0(M_2\oplus M_2))=4\det(M_2)$ for every symmetric $2\times 2$ matrix $M_2$. Setting $\kappa_{xy}(E):=8\det(S_2)>0$ and $\overline{M}(s):=A_4+sS_4$,
+\begin{equation}\label{eq:loopalg}
+\begin{aligned}
+\Tr\bigl(D_0[\widehat{Z}_0,\overline{M}(s)]\bigr) + 2\Tr\bigl(D_0\overline{M}(s)D_0\overline{M}(s)\bigr) &= \kappa_{xy}(E)(s^2+1),\\
+2\Tr(D_0 S_4 D_0 S_4) &= \kappa_{xy}(E).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Because $\Delta(1,0,1,0)^\top=\Delta(0,1,0,1)^\top=0$, $U_N\Delta U_N^\top$ annihilates $\mathcal{V}_{\mathrm{old}}$ identically, so $(P_{\mathrm{new}}U_N)\Delta(P_{\mathrm{new}}U_N)^\top=A_{\tilde{G}}|_{\mathcal{V}_{\mathrm{new}}}-A_G|_{\mathcal{V}_{\mathrm{new}}}$. The resolvent identity and matrix determinant lemma on $\mathcal{V}_{\mathrm{new}}$ give~\eqref{eq:switchid}. Applying $\partial_z\log$ with $\partial_z\log\det(A|_{\mathcal{V}_{\mathrm{new}}}-z)=-Mm_N^{\mathrm{new}}(z)$ and $\partial_w=(M\bar{\sigma})^{-1}\partial_z$ yields the first identity of~\eqref{eq:sdiff}. Since $\Delta$ has rank~2, the eigenvalue counting function of $A|_{\mathcal{V}_{\mathrm{new}}}$ shifts by at most~2, and integrating by parts against $(t-z)^{-1}$ yields the two bounds in~\eqref{eq:sdiff}.
+
+(2)~Direct multiplication for symmetric $M_2$ gives $R(M_2\oplus M_2)=(\det M_2+(M_2)_{12})\Delta$. \leavevmode\phantomsection\label{nt:pspoly}The real quadratic polynomial $p(s):=\det(A_2+sS_2)+(A_2+sS_2)_{12}$ has leading coefficient $\det(S_2)>0$ and vanishes at $s=\pm i$ because on the tree $\widetilde{H}$ the bridge identity~\eqref{eq:dyson} gives $G_{xx}G_{yy}-G_{xy}^2+G_{xy}=\frac{m_{xy}m_{yx}}{(1-m_{xy}m_{yx})^2}-\frac{m_{xy}^2 m_{yx}^2}{(1-m_{xy}m_{yx})^2}-\frac{m_{xy}m_{yx}}{1-m_{xy}m_{yx}}\equiv 0$. Hence $p(s)=\det(S_2)(s^2+1)$, proving~\eqref{eq:bridge}.
+
+(3)~Direct verification gives $\widehat{Z}_0^2=-I_4$, $\widehat{Z}_0 J=-J\widehat{Z}_0$, $D_0=D_0^\top=\widehat{Z}_0 J$, $[D_0,\widehat{Z}_0]=2J$, and $B M_2 B^\top=\adj(M_2)$, so $BM_2 B^\top M_2=\det(M_2)I_2$ and $\Tr(D_0(M_2\oplus M_2)D_0(M_2\oplus M_2))=4\det(M_2)$. Hence $\Tr(D_0[\widehat{Z}_0,\overline{M}(s)])+2\Tr(D_0\overline{M}(s)D_0\overline{M}(s))=2\Tr(J\overline{M}(s))+8\det(A_2+sS_2)=8p(s)=\kappa_{xy}(E)(s^2+1)$.
+\end{proof}
+
+\begin{lemma}[Fiber-QUE microscopic mean resolvent locking]\label{lem:locking}
+\leavevmode\phantomsection\label{nt:OmegaN}Fix $0<\varepsilon<\min(\chi/4,1/4)$ (where $\chi$ is the common exponent of \cref{thm:A,thm:B} and \cref{thm:C}(1) for $k\le 2$ on $I$) and let $\Omega_N$ be the intersection of $\overline{\Omega}$~\cite[Definition~1.1]{HX26}, the events of \cref{thm:A,thm:B} and \cref{thm:C}(1) ($k\le 2$), and the local law~\cite[Theorem~3.2]{HX26} on $I$ (so $\Prob(\Omega_N^c)\le CN^{-b}$). Set $\eta_1:=N^{-1+\varepsilon}$ and $\overline{M}_N(z):=\E_e[M_N(z)]$. Then there exists $c_3>0$ such that on $\Omega_N$, uniformly for all $z=E+i\eta$ with $c_*/N\le\eta\le\eta_1$ and all $z=z_N(w)$ with $w$ in any compact $W\subset\C_+$,
+\begin{equation}\label{eq:locking}
+\overline{M}_N(z) = A_4 + \frac{m_N^{\mathrm{new}}(z)-\bar{a}_E}{\bar{\sigma}}S_4 + O_W(N^{-c_3}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because every $u_j\in\mathcal{V}_{\mathrm{new}}$ satisfies $\sum_{i=1}^N u_j(v,i)=0$, the two independent sampled edges have zero cross-expectation: $\overline{M}_N(z)=M_{xy,N}^{\mathrm{new}}(z)\oplus M_{xy,N}^{\mathrm{new}}(z)$, with entries $Q_x^{\mathrm{new}}(z)$, $Q_y^{\mathrm{new}}(z)$, $p_{xy}^{\mathrm{new}}(z)$. We verify~\eqref{eq:locking} for $Q_x^{\mathrm{new}}(z)$; $Q_y^{\mathrm{new}}$ and $p_{xy}^{\mathrm{new}}$ are identical.
+
+\leavevmode\phantomsection\label{nt:fxz1}Let $f_x(t):=\operatorname{Im}G_{xx}(t+i0)/\bar{\sigma}_t$. Because $I\subset\mathcal{S}$ is compact with $0\notin I$ whenever $H$ is bipartite, the Dyson system~\eqref{eq:dyson} is rational in $(z,m)$ and its linearization is uniformly invertible on $I$ by~\cite[Lemma~2.5]{HX26}, so the implicit function theorem gives real-analyticity (in particular uniform Lipschitz continuity) of $f_x$ on $I$. At $z_1:=E+i\eta_1$,~\cite[Theorem~3.2]{HX26} and $|Q_x^{\mathrm{new}}(z_1)-Q_x(z_1)|=O((N\eta_1)^{-1})=O(N^{-\varepsilon})$ give
+\begin{align*}
+Q_x^{\mathrm{new}}(z_1)-f_x(E)m_N^{\mathrm{new}}(z_1)
+&= G_{xx}(E+i0)-f_x(E)m_{\widetilde{H}}(E+i0)+O(N^{-c_3'})\\
+&= \operatorname{Re}G_{xx}(E+i0)-f_x(E)\bar{a}_E+O(N^{-c_3'}).
+\end{align*}
+Form the difference $D_x(z):=M^{-1}\sum_{j\in\mathrm{new}}(|V_H|\alpha_x(u_j)-f_x(E))\bigl((\lambda_j-z)^{-1}-(\lambda_j-z_1)^{-1}\bigr)$. For $|\lambda_j-E|>\delta_0$ (outside $I_0$), $|(\lambda_j-z)^{-1}-(\lambda_j-z_1)^{-1}|\le |z-z_1|/\delta_0^2\lesssim\eta_1$, contributing $O(N^{-1+\varepsilon})$. For $|\lambda_j-E|\le\delta_0$: by~\cite[Theorem~3.2]{HX26} on mesoscopic scales $r\ge\eta_1$, $\operatorname{Im}m_N(u+ir)\le C$ for $u\in I$, so $M^{-1}\#\{j:|\lambda_j-E|\le r\}\le Cr$. Summing $r=\eta_1$ (at most $C|V_H|N^\varepsilon$ eigenvalues, each contributing $\le c_*^{-1}$) plus $O(\log N)$ dyadic annuli $r\ge\eta_1$ yields
+\begin{equation}\label{eq:locsum}
+\frac{1}{M}\sum_{\lambda_j\in I_0}\frac{1}{|\lambda_j-z|}\le CN^\varepsilon.
+\end{equation}
+Splitting $|V_H|\alpha_x(u_j)-f_x(E)=(|V_H|\alpha_x(u_j)-f_x(\lambda_j))+(f_x(\lambda_j)-f_x(E))$: \cref{thm:A} bounds the first piece by $CN^{-\chi}N^\varepsilon=O(N^{-3\chi/4})$, and Lipschitz continuity $|f_x(\lambda_j)-f_x(E)|\lesssim|\lambda_j-E|\le|\lambda_j-z_1|$ bounds the second piece by $C|z-z_1|M^{-1}\sum_{\lambda_j\in I_0}|\lambda_j-z|^{-1}=O(\eta_1 N^\varepsilon)=O(N^{-1+2\varepsilon})$. \leavevmode\phantomsection\label{nt:c3}Combining all pieces yields~\eqref{eq:locking} with $c_3:=\min(c_3',3\chi/4,1-2\varepsilon)>0$.
+\end{proof}
+
+\begin{proposition}[Variance of $M_N$, recursive tail bound, and tightness]\label{prop:tight}
+On $\Omega_N$ of \cref{lem:locking}, for every fixed $c_*>0$:
+\begin{enumerate}
+\item Uniformly for new eigenvalues $\lambda_i,\lambda_j\in I$ and $r,r',t,t'\in\{1,2,3,4\}$,
+\begin{equation}\label{eq:cov4}
+\bigl|\Cov_e\bigl((y_{i,N})_r(y_{i,N})_{r'},\,(y_{j,N})_t(y_{j,N})_{t'}\bigr)\bigr|\le C\1_{i=j}+CN^{-\chi},
+\end{equation}
+and uniformly for $z=E+i\eta$ with $c_*/N\le\eta\le\eta_1$,
+\begin{equation}\label{eq:varMN}
+\E_e\|M_N(z)-\overline{M}_N(z)\|^2 \le C\Bigl(1+\frac{\operatorname{Im}m_N^{\mathrm{new}}(z)}{M\eta}\Bigr).
+\end{equation}
+\item \leavevmode\phantomsection\label{nt:sNmac}There exist $t_0,C,c>0$ such that uniformly for all $c_*/N\le\eta\le\eta_1$ and $t\ge t_0$, with $s_N^{\mathrm{mac}}(z):=(m_N^{\mathrm{new}}(z)-\bar{a}_E)/\bar{\sigma}$,
+\begin{equation}\label{eq:tail}
+\Prob\bigl(\Omega_N\cap\{|s_N^{\mathrm{mac}}(E+i\eta)|>t\}\bigr)\le C\exp(-ct\log(2+t)) + CN^{-b}.
+\end{equation}
+The same bound holds for $\eta_1\le\eta\le 1$ deterministically on $\Omega_N$ by~\cite[Theorem~3.2]{HX26}. \leavevmode\phantomsection\label{nt:GammaN}Setting $\Gamma_{N,\eta}:=\Omega_N\cap\{|s_N^{\mathrm{mac}}(E+i\eta)|\le\log N\}$ and $\Gamma_N:=\Gamma_{N,1/(M\bar{\sigma})}$, we have $\Prob(\Gamma_{N,\eta}^c)\le CN^{-b}$, $\E[\1_{\Gamma_{N,\eta}}|s_N^{\mathrm{mac}}(E+i\eta)|^q]\le C_q$ uniformly for $c_*/N\le\eta\le 1$, and $\E[\1_{\Gamma_N}\sup_{w\in W}|\partial_w^j s_N(w)|^q]\le C_{W,q,j}$ for every compact $W\subset\C\setminus\R$, $q>0$, $j\ge 0$.
+\item The pairs $(\mu_N^{\mathrm{new}},s_N)$ are tight, and every subsequential limit $(\mu,s)$ consists of a locally finite counting measure $\mu$ and a Herglotz function $s$ with zero linear term:
+\begin{equation}\label{eq:nev}
+\begin{aligned}
+s(w)&=\operatorname{Re}s(i)+\int_\R\Bigl(\frac{1}{\lambda-w}-\frac{\lambda}{1+\lambda^2}\Bigr)\mu(d\lambda),&\qquad
+\int_\R\frac{\mu(d\lambda)}{1+\lambda^2}&<\infty,\\
+\E\sup_{w\in W}|s(w)|^q&<\infty,&\qquad
+\sup_{Y\ge 1}\E|s(iY)|^q&<\infty.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~For~\eqref{eq:cov4} with $i\neq j$, partition how $r,r',t,t'$ split between edge~1 ($\{1,2\}$) and edge~2 ($\{3,4\}$): all~4 on one edge is bounded by $O(N^{-\chi})$ via \cref{thm:C}(1) ($k=2$) together with \cref{thm:A,thm:B} (since \cref{thm:B} controls both fiber and directed-edge cross-overlaps between $u_i$ and $u_j$); 3 on one edge and 1 on the other vanishes by independence and $\E_e[y_{i,N}]=0$; $(r,r')$ on edge~1 and $(t,t')$ on edge~2 vanishes by independence; one of $(r,r')$ and one of $(t,t')$ on each edge gives $O(N^{-2\chi})$ by \cref{thm:B} (Fiber-ETH). For $i=j$, \cref{thm:C}(1) ($k=1$) bounds all fourth moments by $C$. Splitting $G_{\mathrm{new}}(z)=G_{\mathrm{in}}(z)+G_{\mathrm{out}}(z)$ at $I_0$, $\|G_{\mathrm{out}}(z)\|\le C$ contributes $O(1)$, while on $G_{\mathrm{in}}(z)$ inserting~\eqref{eq:cov4} and~\eqref{eq:locsum} with $2\varepsilon<\chi$ yields~\eqref{eq:varMN}.
+
+(2)~\leavevmode\phantomsection\label{nt:tildeHX}Let $H_{\mathrm{m}}:=\overline{M}_N(z)$, $\tilde{H}_{\mathrm{m}}:=\overline{\tilde{M}}_N(z)$, $X_{\mathrm{m}}:=M_N(z)-H_{\mathrm{m}}$, $\tilde{X}_{\mathrm{m}}:=\tilde{M}_N(z)-\tilde{H}_{\mathrm{m}}$, $s=s_N^{\mathrm{mac}}(z)$, and $\tilde{s}:=\tilde{s}_N^{\mathrm{mac}}(z)$. By~\eqref{eq:sdiff}, $|\tilde{s}-s|\le t_*:=2\pi/(\bar{\sigma}c_*)$ when $\eta\ge c_*/N$. On $\Omega_N\cap\tilde{\Omega}_N$, \cref{lem:locking} gives $H_{\mathrm{m}}=A_4+sS_4+O(N^{-c_3})$, $\tilde{H}_{\mathrm{m}}=A_4+\tilde{s}S_4+O(N^{-c_3})$, so $\|\tilde{H}_{\mathrm{m}}-H_{\mathrm{m}}\|\le Ct_*+O(N^{-c_3})$ and by \cref{lem:switchalg}(2), $\|R(H_{\mathrm{m}})\|=\det(S_2)|s^2+1|\,\|\Delta\|+O(N^{-c_3}(1+|s|))\ge c_R|s|^2$ for $|s|\ge T_0$. On $\mathcal{A}_N$,~\eqref{eq:switchid} rewrites as $R(H_{\mathrm{m}})=X_{\mathrm{m}}-(I_4+H_{\mathrm{m}}\Delta)X'-X_{\mathrm{m}}\Delta\Pi H_{\mathrm{m}}\Pi-X_{\mathrm{m}}\Delta X'$ where $X':=\Pi(\tilde{H}_{\mathrm{m}}-H_{\mathrm{m}}+\tilde{X}_{\mathrm{m}})\Pi$. Thus $\|X_{\mathrm{m}}\|\le\delta_0|s|$ and $\|\tilde{X}_{\mathrm{m}}\|\le\delta_0|\tilde{s}|$ cannot both hold for small $\delta_0$ and $|s|\ge T_0$.
+
+By~\eqref{eq:varMN} and Chebyshev's inequality, $\Prob_e(\|X_{\mathrm{m}}\|>\delta_0|s|)\le C/|s|$ on $\Omega_N\cap\{|s|\ge T_0\}$. Partitioning $\Omega_N\cap\{|s|>t\}$ into $\mathcal{A}_N^c$ (prob $\le N^{-1}p_N(t)$), $\{\|X_{\mathrm{m}}\|>\delta_0|s|\}$ (prob $\le (C/t)p_N(t)$), $\{\tilde{G}\notin\Omega_N\}$ (prob $\le CN^{-b}$ by invariance), and the remainder (whose switch image lies in $\Omega_N\cap\{|s|>t-t_*\}\cap\{\|X_{\mathrm{m}}\|>\delta_0|s|\}$, prob $\le\frac{C}{t-t_*}p_N(t-t_*)$), absorbing the first two pieces gives $p_N(t)\le\frac{C'}{t}p_N(t-t_*)+C'N^{-b}$. Choosing $t_0\ge\max(T_0+t_*,2C')$ ensures every recursion factor satisfies $C'/(t-jt_*)\le 1/2$ (so the additive error sums to at most $2C'N^{-b}$), and iterating $\lfloor(t-t_0)/t_*\rfloor$ times yields~\eqref{eq:tail}. Integrating up to $\log N$ gives the $L^q$-moment bounds, and $|s_N(w)-s_N(i)|\le C_W\operatorname{Im}s_N(i)$ plus Cauchy's integral formula gives the derivative bounds and tightness by Montel's theorem.
+
+(3)~Tightness of $\mu_N^{\mathrm{new}}$ follows from $\mu_N^{\mathrm{new}}([-R,R])\le(1+R^2)\operatorname{Im}s_N(i)$. Passing to the weak limit of $(1+\lambda^2)^{-1}\mu_N^{\mathrm{new}}(d\lambda)$ on $\R\cup\{\infty\}$ gives $s(w)=\operatorname{Re}s(i)+\alpha w+\int_\R((\lambda-w)^{-1}-\lambda(1+\lambda^2)^{-1})\mu(d\lambda)$ with $\alpha\ge 0$. Applying~\eqref{eq:tail} at $\eta=Y/(M\bar{\sigma})$ for any $Y\ge 1$ gives $\sup_{Y\ge 1}\E|s(iY)|^q\le C_q<\infty$, so $\E\alpha\le\E[\operatorname{Im}s(iY)]/Y\le C_1/Y\to 0$, forcing $\alpha=0$ a.s.\ and proving~\eqref{eq:nev}.
+\end{proof}
+
+\begin{proposition}[Joint subsequential limit, exchangeable coupling, and normalization]\label{prop:limit}
+\leavevmode\phantomsection\label{nt:Sinfty}Every subsequence has a further subsequence along which $(\mu_N^{\mathrm{new}},s_N,M_N)\Rightarrow(\mu,s,M)$ vaguely for point measures and locally uniformly on $\C\setminus\R$ for analytic functions. Every subsequential limit satisfies:
+\begin{enumerate}
+\item \emph{(Gaussian series representation)} \leavevmode\phantomsection\label{nt:Sinfty1}Let $\mathcal{S}_\infty:=\sigma(\mu,s)$. Conditionally on $\mathcal{S}_\infty$, there exist independent $\mathcal{N}(0,S_4)$ vectors $(\tilde{y}_\lambda)_{\lambda\in\mu}$ (counting multiplicity) such that, converging locally uniformly in conditional $L^2$,
+\begin{equation}\label{eq:Mseries}
+M(w)=A_4+s(w)S_4+\sum_{\lambda\in\mu}\frac{\tilde{y}_\lambda\tilde{y}_\lambda^\top-S_4}{\lambda-w},\qquad
+\E\sup_{w\in W}\bigl(|\partial_w^j s(w)|+\|\partial_w^j M(w)\|\bigr)^q<\infty
+\end{equation}
+for every compact $W\subset\C\setminus\R$, $q>0$, and $j\ge 0$.
+\item \emph{(Exchangeable coupling and $s(iY)\to i$)} $(\mu,s,M)$ couples with an exchangeable copy $(\tilde{\mu},\tilde{s},\tilde{M})$ satisfying, a.s.\ for all $w\in\C\setminus\R$,
+\begin{equation}\label{eq:limswitch}
+\begin{aligned}
+(I_4+M(w)\Delta)\Pi\tilde{M}(w)\Pi &= M(w),\\
+\tilde{s}(w)-s(w) &= -\partial_w\log\det(I_4+M(w)\Delta),\qquad
+|\tilde{s}(w)-s(w)|\le\frac{2\pi}{|\operatorname{Im}w|}.
+\end{aligned}
+\end{equation}
+Moreover, $\E|s(iY)-i|\le CY^{-1/2}$ ($Y\ge 1$), $\mu(\R)=\infty$ a.s., $\operatorname{Im}M(w)\succ 0$ a.s.\ on $\C_+$, and $M(w)$ is invertible on $\C\setminus\R$ a.s.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step~1 (Far-eigenvalue truncation).} \leavevmode\phantomsection\label{nt:GammaNR}Fix compact $W\subset\C_+$, large $R\ge 2\sup_{w\in W}|w|+1$, and $\Gamma_N^{(R)}:=\Gamma_N\cap\Gamma_{N,R/(M\bar{\sigma})}$. By~\eqref{eq:MN} and \cref{lem:locking}, $M_N(w)-(A_4+s_N(w)S_4)=\bar{\sigma}\sum_{j\in\mathrm{new}}(y_{j,N}y_{j,N}^\top-\E_e[y_{j,N}y_{j,N}^\top])/(x_j-w)+O_W(N^{-c_3})$ on $\Gamma_N^{(R)}$. Choose smooth $\phi:\R\to[0,1]$ equal to $1$ near $E$ and supported in $\operatorname{int}(I_0)$.
+\begin{itemize}
+\item \emph{Macroscopic terms $(1-\phi(\lambda_j))$:} $f_{N,w}(t)=(1-\phi(t))/(t-z_N(w))$ converges uniformly on $[-d_{\max},d_{\max}]\times W$ to $f(t)=(1-\phi(t))/(t-E)$. Given $\delta_1>0$, pick a real polynomial $P$ with $\|f-P\|_\infty\le\delta_1$. Because $U_N$ has orthonormal columns on $\mathcal{A}_N$, $\|U_N^\top(f_{N,w}(A_G)-P(A_G))P_{\mathrm{new}}U_N\|\le\|f_{N,w}-P\|_\infty\le 2\delta_1$ for large $N$. Notice $U_N^\top P(A_G)P_{\mathrm{new}}U_N=U_N^\top P(A_G)U_N-U_N^\top P(A_G)P_{\mathrm{old}}U_N$; the second term equals $N^{-1}P(A_H)|_{\{x,y\}}\otimes\1_2\1_2^\top$, which is deterministic. For $U_N^\top P(A_G)U_N$: on $\overline{\Omega}$, with probability $1-O_{H,\deg P}(N^{-1/2})$ over $(i_1,i_2)$, both $(x,i_1)$ and $(x,i_2)$ have disjoint tree neighborhoods of radius $\deg P+1$, so $U_N^\top P(A_G)U_N=P(A_{\widetilde{H}})|_{\{x,y\}}\oplus P(A_{\widetilde{H}})|_{\{x,y\}}$ is deterministic. Thus the conditional second moment of the $(1-\phi)$ centered sum is at most $C\delta_1^2+o(1)$.
+\item \emph{Mesoscopic tail $\phi(\lambda_j)\1_{|x_j|>R}$:} By~\eqref{eq:cov4} and~\eqref{eq:locsum}, its conditional second moment is bounded by $C\sum_{|x_j|>R}|x_j-w|^{-2}+O_W(N^{-\chi+2\varepsilon})\le CR^{-1}\operatorname{Im}s_N(iR)+o(1)$, whose expectation on $\Gamma_N^{(R)}$ is $\le C_W/R$ by \cref{prop:tight}(2).
+\item \emph{Replacing $\E_e[y_{j,N}y_{j,N}^\top]$ by $\bar{\sigma}^{-1}S_4$ for $|x_j|\le R$:} By \cref{thm:A}, $\E_e[y_{j,N}y_{j,N}^\top]=\bar{\sigma}^{-1}S_4+O(N^{-\chi}+R/N)$, contributing $O_W(N^{-\chi+\varepsilon})=o(1)$.
+\end{itemize}
+Cauchy's integral formula on circles enclosing $W$ yields
+\begin{equation}\label{eq:trunc}
+\begin{aligned}
+\limsup_{N\to\infty}\E\Bigl[\1_{\Gamma_N^{(R)}}\sup_{w\in W}\Bigl\|M_N(w)&-(A_4+s_N(w)S_4)\\
+&-\bar{\sigma}\sum_{|x_j|\le R}\frac{y_{j,N}y_{j,N}^\top-\bar{\sigma}^{-1}S_4}{x_j-w}\Bigr\|^2\Bigr]\le\frac{C_W}{R}.
+\end{aligned}
+\end{equation}
+
+\emph{Step~2 (Conditional Gaussianity of $(\tilde{y}_\lambda)_{\lambda\in\mu}$).} \leavevmode\phantomsection\label{nt:etap}Fix $R>0$ with $\mu(\{-R,R\})=0$ a.s.\ and fix $k\ge 1$. Choose $K_0=K_0(H,E)>1$ large and set $\eta':=K_0^{-1}N^{-1/2}$. On $\Omega_N$,~\cite[Theorem~3.2]{HX26} at scale $\eta'$ and dyadic scales $2^m N^{-1/2}$ gives $\operatorname{Im}m_N^{\mathrm{new}}(E+i\eta')\ge\bar{\sigma}/2$ while the tail outside $[E-N^{-1/2},E+N^{-1/2}]$ contributes at most $C_1 K_0^{-1}\le\bar{\sigma}/4$ (for $K_0\ge 4C_1/\bar{\sigma}$), so $[E-N^{-1/2},E+N^{-1/2}]$ contains at least $(\bar{\sigma}/4)M\eta'\asymp N^{1/2}\to\infty$ new eigenvalues. Selecting measurably the first $k$ new eigenvectors in $[-R,R]$ (completed from $[E-N^{-1/2},E+N^{-1/2}]$) and applying \cref{thm:C}(2) with deterministic window $\delta_N=N^{-1/2}\downarrow 0$---whose supremum holds simultaneously over all orthonormal $k$-tuples in $[E-\delta_N,E+\delta_N]$, justifying the graph-dependent selection---on the two independent sampled edges shows that $(\sqrt{\bar{\sigma}}\,y_{j_1,N},\dots,\sqrt{\bar{\sigma}}\,y_{j_k,N})$ converges in conditional distribution to $\mathcal{N}(0,S_4)^{\otimes k}$ independently of $(\mu,s)$. Exhausting $\R$ by $[-R,R]$ gives~\eqref{eq:Mseries} with $L^q$-moment bounds by Gaussian hypercontractivity and~\eqref{eq:nev}. Taking imaginary parts on $\C_+$ gives $\operatorname{Im}M(w)=\sum_{\lambda\in\mu}\frac{\operatorname{Im}w}{|\lambda-w|^2}\tilde{y}_\lambda\tilde{y}_\lambda^\top\succeq 0$ a.s.
+
+\emph{Step~3 (Exchangeable coupling, $s(iY)\to i$, and invertibility).} Conditioning on $\mathcal{A}_N$ changes the law by $O(N^{-1})$ in total variation and preserves switching invariance (\cref{lem:switchalg}(1)), giving an exchangeable limit satisfying $(I_4+M\Delta)\Pi\tilde{M}\Pi=M$ and $|\tilde{s}(w)-s(w)|\le 2\pi/|\operatorname{Im}w|$. At $w=iY$ ($Y\ge 1$), write $H_{\mathrm{m}}=A_4+s(iY)S_4$, $\tilde{H}_{\mathrm{m}}=A_4+\tilde{s}(iY)S_4$, $X_{\mathrm{m}}=M(iY)-H_{\mathrm{m}}$, $\tilde{X}_{\mathrm{m}}=\tilde{M}(iY)-\tilde{H}_{\mathrm{m}}$. By~\eqref{eq:Mseries} and~\eqref{eq:nev}, $\E\|X_{\mathrm{m}}\|^2\le C Y^{-1}\E\operatorname{Im}s(iY)\le C/Y$ and $\|\tilde{H}_{\mathrm{m}}-H_{\mathrm{m}}\|\le C/Y$, so expanding $R(H_{\mathrm{m}})$ from~\eqref{eq:limswitch} gives $\E\|R(H_{\mathrm{m}})\|\le CY^{-1/2}$. By \cref{lem:switchalg}(2) eq.~\eqref{eq:bridge}, $R(H_{\mathrm{m}})=\det(S_2)(s(iY)^2+1)\Delta$ with $\det(S_2)>0$, giving $\E|s(iY)^2+1|\le CY^{-1/2}$, and since $\operatorname{Im}s(iY)\ge 0$ we have $|s(iY)+i|\ge 1$, hence $\E|s(iY)-i|\le CY^{-1/2}$.
+
+By Fatou's lemma on $\{\mu(\R)<\infty\}$ (where $\operatorname{Im}s(iY)\le\mu(\R)/Y\to 0$), $\mu(\R)=\infty$ a.s. Picking four distinct points of $\mu$ measurably, their four independent $\mathcal{N}(0,S_4)$ vectors span $\R^4$ a.s.\ ($S_4\succ 0$), so $\operatorname{Im}M(w)\succ 0$ a.s.\ on $\C_+$ and $M(w)$ is invertible on $\C\setminus\R$ a.s. Hence $\det(I_4+M(w)\Delta)=\det M(w)/\det\tilde{M}(w)\neq 0$ on $\C\setminus\R$, and passing to the locally uniform limit in~\eqref{eq:sdiff} gives the middle identity of~\eqref{eq:limswitch}.
+\end{proof}
+
+\begin{proposition}[Stationary flow, exact $\beta=1$ loop equations, and proof of \cref{thm:D}]\label{prop:flow}
+Let $(\mu,s,M)$ be any subsequential limit from \cref{prop:limit}, and define on $\C\setminus\R$:
+\begin{equation}\label{eq:Ktau}
+K(w):=J-EI_4-M(w)^{-1},\qquad \tau(w):=s(w)-\partial_w\log\det M(w).
+\end{equation}
+\begin{enumerate}
+\item We have $(\tau,K)\stackrel{d}{=}(\tau,\Pi K\Pi)$ and $\operatorname{Im}K(w)\succ 0$ a.s.\ on $\C_+$.
+\item \leavevmode\phantomsection\label{nt:flowtheta}With $\widehat{O}_\theta=e^{\theta\widehat{Z}_0}$ and $D_0=\frac{1}{2}[\widehat{Z}_0,J]$ from \cref{lem:switchalg}(3), the functions $K_\theta:=\widehat{O}_\theta K\widehat{O}_\theta^\top$, $M_\theta:=(J-EI_4-K_\theta)^{-1}$, and $s_\theta:=\tau+\partial_w\log\det M_\theta$ are a.s.\ well-defined, smooth in $\theta\in\R$, analytic on $\C\setminus\R$, satisfy $(s_\theta,M_\theta)\stackrel{d}{=}(s,M)$, and obey at $\theta=0$:
+\begin{equation}\label{eq:floweq}
+\partial_\theta M = [\widehat{Z}_0,M]+2MD_0 M,\qquad
+\partial_\theta s = 2\partial_w\Tr(D_0 M),\qquad
+\E[\partial_\theta F]=0
+\end{equation}
+for every polynomial $F$ in finitely many values of $s,M$ and their $w$-derivatives at points of $\C\setminus\R$.
+\item \leavevmode\phantomsection\label{nt:xiw}Let $\xi(w):=\Tr(D_0 M(w))$ and $s[w,u]:=(s(w)-s(u))/(w-u)$ ($s[w,w]:=s'(w)$). Then $\E_{\mathcal{S}_\infty}[\xi(w)]=0$, and for all $w,u\in\C\setminus\R$,
+\begin{equation}\label{eq:wick}
+\E_{\mathcal{S}_\infty}[\partial_\theta\xi(w)]=\kappa_{xy}(E)\bigl(s'(w)+s(w)^2+1\bigr),\qquad
+\E_{\mathcal{S}_\infty}[\xi(w)\partial_\theta s(u)]=2\kappa_{xy}(E)\,\partial_u s[w,u].
+\end{equation}
+Consequently, for every $n\ge 1$ and $w_1,\dots,w_n\in\C\setminus\R$,
+\begin{equation}\label{eq:loopeq}
+\begin{aligned}
+0 &= \E\Bigl[\bigl(s'(w_1)+s(w_1)^2+1\bigr)\prod_{j=2}^n s(w_j)\Bigr]\\
+&\quad + 2\sum_{j=2}^n \E\Bigl[\partial_{w_j}s[w_1,w_j]\prod_{\substack{2\le\ell\le n\\\ell\neq j}} s(w_\ell)\Bigr],
+\end{aligned}
+\end{equation}
+and hence $\mu$ has the law of $\mathrm{Sine}_1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Multiplying $(I_4+M\Delta)\Pi\tilde{M}\Pi=M$ in~\eqref{eq:limswitch} on the left by $M^{-1}$ and on the right by $\Pi\tilde{M}^{-1}\Pi$ gives $\Pi\tilde{M}^{-1}\Pi=M^{-1}+\Delta$. Since $\Delta=\Pi J\Pi-J$ and $\Pi(EI_4)\Pi=EI_4$, subtracting from $\Pi(J-EI_4)\Pi$ yields $\Pi\tilde{K}\Pi=K$, i.e.\ $\tilde{K}=\Pi K\Pi$ a.s. Moreover $\det(I_4+M\Delta)=\det(M)/\det(\tilde{M})$, so~\eqref{eq:limswitch} gives $\tilde{\tau}=\tau$ a.s. Exchangeability of $((s,M),(\tilde{s},\tilde{M}))$ gives $(\tau,K)\stackrel{d}{=}(\tilde{\tau},\tilde{K})=(\tau,\Pi K\Pi)$, and on $\C_+$, $\operatorname{Im}K=(M^{-1})^*(\operatorname{Im}M)M^{-1}\succ 0$ a.s.
+
+(2)~Because $O_\theta=e^{\theta Z_0}$ is orthogonal and commutes with $A_4,S_4,J$ (\cref{lem:switchalg}(3)), rotating every $\tilde{y}_\lambda\mapsto O_\theta\tilde{y}_\lambda$ preserves $\mathcal{N}(0,S_4)^{\otimes\mu}$, hence $(s,M)\stackrel{d}{=}(s,O_\theta MO_\theta^\top)$ and $(\tau,K)\stackrel{d}{=}(\tau,O_\theta K O_\theta^\top)$. Conjugating by $(\tau,K)\stackrel{d}{=}(\tau,\Pi K\Pi)$ gives $(\tau,K)\stackrel{d}{=}(\tau,\widehat{O}_\theta K\widehat{O}_\theta^\top)$ for all $\theta\in\R$. Since $\operatorname{Im}K_\theta=\widehat{O}_\theta(\operatorname{Im}K)\widehat{O}_\theta^\top\succ 0$ on $\C_+$, $J-EI_4-K_\theta$ is invertible on $\C\setminus\R$ a.s., so $(s_\theta,M_\theta)$ is smooth in $\theta$, analytic in $w$, and stationary in law. Differentiating $\partial_\theta K_\theta=[\widehat{Z}_0,K_\theta]$, $\partial_\theta\tau=0$, and $M_\theta=(J-EI_4-K_\theta)^{-1}$ gives $\partial_\theta M_\theta=[\widehat{Z}_0,M_\theta]+2M_\theta D_0 M_\theta$ and $\partial_\theta s_\theta=\partial_w\Tr(M_\theta^{-1}\partial_\theta M_\theta)=2\partial_w\Tr(D_0 M_\theta)$. Stationarity and~\eqref{eq:Mseries} give $\E\int_0^{\theta_0}|\partial_\theta F_\theta|\,d\theta=\theta_0\E|\partial_\theta F_0|<\infty$, so Fubini's theorem yields $0=\E[F_{\theta_0}-F_0]=\theta_0\E[\partial_\theta F]$, proving~\eqref{eq:floweq}.
+
+(3)~Write $M(w)=\overline{M}(s(w))+C(w)$ with $\overline{M}(s)=A_4+sS_4$ and $C(w)=\sum_{\lambda\in\mu}(\tilde{y}_\lambda\tilde{y}_\lambda^\top-S_4)/(\lambda-w)$. By \cref{lem:switchalg}(3), $\Tr(D_0\overline{M})=0$, so $\xi(w)=\Tr(D_0 C(w))$ has $\E_{\mathcal{S}_\infty}[\xi(w)]=0$. By Wick's formula for $\tilde{y}_\lambda\sim\mathcal{N}(0,S_4)$ and conditional independence across $\lambda\in\mu$, $\E_{\mathcal{S}_\infty}[C_{ij}(w)C_{\ell r}(u)]=((S_4)_{i\ell}(S_4)_{jr}+(S_4)_{ir}(S_4)_{j\ell})s[w,u]$ (analytic in both variables). Contracting with $D_0$ via~\eqref{eq:loopalg} ($\Tr(D_0 S_4)=0$, $2\Tr(D_0 S_4 D_0 S_4)=\kappa_{xy}(E)$) yields $\E_{\mathcal{S}_\infty}[\xi(w)\xi(u)]=\kappa_{xy}(E)s[w,u]$ and $\E_{\mathcal{S}_\infty}[\Tr(D_0 C(w)D_0 C(w))]=\frac{1}{2}\kappa_{xy}(E)s'(w)$. Differentiating the first identity in $u$ gives $\E_{\mathcal{S}_\infty}[\xi(w)\partial_\theta s(u)]=2\kappa_{xy}(E)\partial_u s[w,u]$. Taking $\E_{\mathcal{S}_\infty}$ of $\partial_\theta\xi(w)=\Tr(D_0[\widehat{Z}_0,M(w)])+2\Tr(D_0 M(w)D_0 M(w))$ and applying~\eqref{eq:loopalg} yields $\E_{\mathcal{S}_\infty}[\partial_\theta\xi(w)]=\kappa_{xy}(E)(s'(w)+s(w)^2+1)$, proving~\eqref{eq:wick}. Setting $F=\xi(w_1)\prod_{j=2}^n s(w_j)$ in~\eqref{eq:floweq}, conditioning on $\mathcal{S}_\infty$, and dividing by $\kappa_{xy}(E)>0$ gives~\eqref{eq:loopeq}.
+
+Finally, we verify~\cite[Theorem~1.5]{BH26} at $\beta=1$: by~\eqref{eq:nev}, $\mu$ is a locally finite integer-valued counting measure (as a vague limit of counting measures) with $\int(1+\lambda^2)^{-1}\mu(d\lambda)<\infty$, so $s$ is particle-generated in the sense of~\cite[Definition~1.3]{BH26} (with linear coefficient $\alpha=0$); by~\eqref{eq:Mseries}, $s(w)$ has finite moments of all orders uniformly on compact subsets of $\C\setminus\R$; and~\eqref{eq:loopeq} is~\cite[Assumption~1.4]{BH26} at $\beta=1$ (coefficients $(2-\beta)/\beta=1$ and $2/\beta=2$). Since $\beta=1$ is rational,~\cite[Theorem~1.5]{BH26} implies $\mu\stackrel{d}{=}\mathrm{Sine}_1$ with intensity $1/\pi$. Because every subsequential limit of $(\mu_N^{\mathrm{new}})$ equals $\mathrm{Sine}_1$, the full sequence converges vaguely in distribution to $\mathrm{Sine}_1$. If $E\notin\spec(A_H)$, the $|V_H|$ old eigenvalues lie at macroscopic distance $\ge c_E>0$ from $E$, so $\mu_N-\mu_N^{\mathrm{new}}\to 0$ vaguely and $\mu_N\Longrightarrow\mathrm{Sine}_1$. This completes the proof of \cref{thm:D}.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+Five concrete open questions are left open by the present proofs; in each case we record the exact step where our argument stops.
+\begin{enumerate}
+\item \emph{Removing conditional reliance on the 2026 preprints.} Our proofs of \cref{thm:A,thm:B,thm:C,thm:D} take three unrefereed 2026 preprints as external inputs (\cref{sec:intro}): the quantitative local law and delocalization down to $\eta=(\log N)^b/N$ of~\cite{HX26}, the fixed-dimension Gaussian-mixture entropy continuity of~\cite[Lemma~4.3]{HHW26}, and the $\beta=1$ loop-equation characterization of~\cite[Theorem~1.5]{BH26}. \cref{prop:deficit,sec:bootstrap,sec:sine1} stop at those three inputs; giving self-contained proofs of them would make \cref{thm:A,thm:B,thm:C,thm:D} unconditional.
+\item \emph{Bipartite zero energy $\lambda=0$ and the resonance locus $\mathcal{E}_H^{\mathrm{ETH}}$.} When $H$ is bipartite, \cref{thm:A,thm:C,thm:D} exclude $\lambda=0$, and \cref{thm:B} excludes pairs $(\lambda_1,\lambda_2)\in\mathcal{E}_H^{\mathrm{ETH}}$. In \cref{lem:chaos2}, the symmetric Chaos-2 kernel at $\lambda=0$ on bipartite $H$ admits a nontrivial signed-bipartition mode whenever $\theta_{xy}(0)=0$ identically, and on $\mathcal{E}_H^{\mathrm{ETH}}$ the off-diagonal Chaos-2 kernel becomes nontrivial, stopping the uniform coercivity bound $\kappa_2>0$ that drives \cref{sec:bootstrap}. Determining whether Fiber-QUE holds at $\lambda=0$ on non-regular bipartite lifts and whether Fiber-ETH holds along $\mathcal{E}_H^{\mathrm{ETH}}$ remains open.
+\item \emph{Spectral edges, the singular set $A_H$, and Tracy--Widom edge universality.} All four main theorems are restricted to compact subsets $I\subset\mathcal{S}$ away from $\partial\mathcal{S}\cup A_H$. At $\partial\mathcal{S}\cup A_H$, $\operatorname{Im}G_{xx}(\lambda+i0)$ vanishes or $G_{xx}$ diverges, so the whitening isomorphism $L_{x,\lambda}$ in \cref{lem:frame} and the Chaos-2 and Chaos-$j$ coercivity constants $\kappa_2,\kappa_j$ in \cref{lem:chaos2,lem:chaos3} degenerate, stopping both the entropy deficit bound and the switching bridge in \cref{sec:sine1}.
+\item \emph{Quantitative $W_2$ Gaussian-wave rates on growing balls.} \cref{thm:C} proves polynomial rates $N^{-\chi}$ for mixed fourth moments on stars, while the arbitrary-radius $W_2$ Gaussian-wave convergence on $B_{R_0}(x)$ is qualitative at fixed $R_0\ge 1$. In \cref{sec:bootstrap}, the zero-Fisher-deficit star-Gaussianity step passes to a subsequential limit in the weak topology before the 2-Markov coarea upgrade, and the counting exponent $\vartheta_{r_0}$ in \cref{prop:counting} decays with $r_0$, stopping quantitative polynomial rates $N^{-c(R_0)}$ and radii $R_0(N)\to\infty$.
+\item \emph{Base multigraphs, degree-two vertices, and growing base graphs.} Throughout we assume $H$ is a fixed simple graph with $\delta(H)\ge 3$. Allowing $d_x=2$ stops the three-neighbor sign-flip contradiction in \cref{lem:chaos3} (where $d_x\ge 3$ is required for distinct neighbors $y,z,w\sim x$), while parallel edges or self-loops break simplicity of random lifts and stop the simple-edge switching identity in \cref{sec:sine1}; letting $|V_H|=|V_{H_N}|\to\infty$ stops the fixed-dimension compactness constants in \cref{lem:chaos2,lem:chaos3,prop:counting}.
+\end{enumerate}
+
+\section*{Code and data availability}
+Companion verification and figure-generation code (\texttt{verify\_random\_lifts\_que.py}) is available at \url{https://github.com/yspennstate/random-lifts-que-eth}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external datasets are used, and the proofs do not depend on numerical computation.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}). The author thanks the authors of~\cite{HX26,HHW26,BH26,DM26,OpenAI26} for making their preprints publicly available.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow. All results are stated as conditional on three unrefereed 2026 preprints~\cite{HX26,HHW26,BH26}.
+
+A Gemini agent (Google) drafted the proofs of \cref{thm:A,thm:B,thm:C,thm:D} and implemented the companion verification and figure-generation code. Multiple independent Claude agents (Anthropic) audited the manuscript proofs, checked the cited statements in~\cite{HX26,HHW26,BH26,DM26,OpenAI26}, and guided revisions to the exposition and references. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ALM15} N.~Anantharaman and E.~Le~Masson, Quantum ergodicity on large regular graphs, \emph{Duke Math.\ J.} \textbf{164} (2015), no.~4, 723--765.
+
+\bibitem{AS19a} N.~Anantharaman and M.~Sabri, Quantum ergodicity on graphs: from spectral to spatial delocalization, \emph{Ann.\ of Math.} \textbf{189} (2019), no.~3, 753--835.
+
+\bibitem{AS19b} N.~Anantharaman and M.~Sabri, Quantum ergodicity for graphs with short loops, \emph{Ann.\ Fac.\ Sci.\ Toulouse Math.} (6) \textbf{28} (2019), no.~3, 559--592. arXiv:1711.07666.
+
+\bibitem{BS19} \'A.~Backhausz and B.~Szegedy, On the almost eigenvectors of random regular graphs, \emph{Ann.\ Probab.} \textbf{47} (2019), no.~3, 1677--1725.
+
+\bibitem{BHY19} R.~Bauerschmidt, J.~Huang, and H.-T.~Yau, Local Kesten--McKay law for random regular graphs, \emph{Comm.\ Math.\ Phys.} \textbf{369} (2019), no.~2, 523--636. arXiv:1609.09052v3.
+
+\bibitem{BLS26} C.~Bordenave, C.~Letrouit, and M.~Sabri, Quantum mixing on large Schreier graphs, arXiv:2601.14182v2 (February 10, 2026).
+
+\bibitem{BH26} P.~Bourgade and J.~Huang, Loop equations characterize random matrix statistics, arXiv:2607.07617v3 (December 21, 2026).
+
+\bibitem{DM26} A.~Dembo and T.~McKenzie, The Gaussian wave for graphs of finite cone type, arXiv:2603.04386v1 (March 4, 2026).
+
+\bibitem{HHW26} Y.~He, J.~Huang, and X.~Wang, Bulk universality of random regular graphs, arXiv:2610.08127v2 (updated December 20, 2026).
+
+\bibitem{HX26} J.~Huang and R.~Xu, Local law and eigenvector delocalization for random lifts, arXiv:2610.37463v2 (December 8, 2026).
+
+\bibitem{HY25} J.~Huang and H.-T.~Yau, Spectrum of random $d$-regular graphs up to the edge, \emph{Comm.\ Pure Appl.\ Math.} \textbf{77} (2024), no.~3, 1635--1723; corrected version arXiv:2102.00963v3 (February 2, 2025).
+
+\bibitem{OpenAI26} OpenAI, GOE bulk universality for fixed-degree random regular graphs, preprint, September 23, 2026, \url{https://github.com/openai/math} (folder \texttt{preprints/}).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.11\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$H=(V_H,E_H)$, $\vec{E}_H$, $n_H$, $m_H$ & Finite connected simple base graph, undirected and directed edge sets, and their sizes & \cref{sec:intro} & \hyperref[nt:basegraph]{p.~\pageref*{nt:basegraph}} \\[5pt]
+$d_x$, $\delta(H)$, $d_{\max}$, $[N]$ & Vertex degree, minimum and maximum degrees of $H$ (here $\delta(H)\ge 3$), and $\{1,\dots,N\}$ & \cref{sec:intro} & \hyperref[nt:basegraph]{p.~\pageref*{nt:basegraph}} \\[5pt]
+$G\sim\mathcal{G}_N(H)$, $V(G)$, $V_x$, $M$, $\sigma_{xy}$, $\sigma_{yx}$, $S_N$ & Uniform random $N$-lift, vertex set, fiber over $x$, vertex count $|V_H|N$, random edge bijection, its inverse, and symmetric group & \cref{sec:intro} & \hyperref[nt:lift]{p.~\pageref*{nt:lift}} \\[5pt]
+$A_G$, $A_H$, $\mathcal{V}_{\mathrm{old}}$, $\1_{V_x}$, $\Span$ & Adjacency matrices of $G$ and $H$, fiber-constant old subspace, fiber indicator vector, and linear span & \cref{sec:intro} & \hyperref[nt:oldnew]{p.~\pageref*{nt:oldnew}} \\[5pt]
+$\mathcal{V}_{\mathrm{new}}$, $\R$ & Orthogonal complement of $\mathcal{V}_{\mathrm{old}}$ carrying new eigenvectors, and real numbers & \cref{sec:intro} & (\ref*{eq:vnew}), \hyperref[eq:vnew]{p.~\pageref*{eq:vnew}} \\[5pt]
+$\widetilde{H}$, $\pi$, $\C_+$, $\C$, $\operatorname{Im}$, $m_{xy}(z)$ & Universal covering tree, covering projection, upper half-plane, complex numbers, imaginary part, and directed-edge Dyson solution & \cref{sec:intro} & \hyperref[nt:ucover]{p.~\pageref*{nt:ucover}} \\[5pt]
+$G_{xx}(z)$, $G_{xy}(z)$ & Diagonal and directed-edge universal-cover Green's function entries & \cref{sec:intro} & (\ref*{eq:dyson}), \hyperref[eq:dyson]{p.~\pageref*{eq:dyson}} \\[5pt]
+$\mu_x$, $\mu_{\widetilde{H}}$, $m_{\widetilde{H}}(z)$, $L_H(\lambda)$, $A_H$ & Fiber and averaged spectral measures, averaged Stieltjes transform, logarithmic potential, and singular set & \cref{sec:intro} & \hyperref[nt:green]{p.~\pageref*{nt:green}} \\[5pt]
+$\mathcal{S}$, $\rho_{\widetilde{H}}(\lambda)$ & Open regular bulk spectrum and average bulk density of states & \cref{sec:intro} & (\ref*{eq:bulkS}), \hyperref[eq:bulkS]{p.~\pageref*{eq:bulkS}} \\[5pt]
+$\rho_x(\lambda)$, $\rho_{xy}(\lambda)$, $\bar{\sigma}_\lambda$, $\theta_{xy}(\lambda)$ & Fiber and edge densities of states, normalized mean imaginary part, and edge correlation & \cref{sec:intro} & (\ref*{eq:ldos}), \hyperref[eq:ldos]{p.~\pageref*{eq:ldos}} \\[5pt]
+$\mathcal{E}_H^{\mathrm{ETH}}$ & Closed algebraic Chaos-2 off-diagonal resonance locus in $\mathcal{S}^2$ & \cref{sec:intro} & \hyperref[nt:ethlocus]{p.~\pageref*{nt:ethlocus}} \\[5pt]
+$N_H(x)$, $C_x$, $\mathcal{H}_{x,\lambda}$, $\Sigma_{x,\lambda}$ & Neighborhood of $x$ in $H$, radius-1 star, star eigenvector hyperplane, and star covariance & \cref{sec:intro} & \hyperref[nt:stars]{p.~\pageref*{nt:stars}} \\[5pt]
+$\Gamma$, $\Gamma^\circ$, $\partial\Gamma$, $A_\Gamma$, $\mathcal{H}_{\Gamma,\lambda}$, $\Sigma_{\Gamma,\lambda}$ & Finite subtree, interior, boundary, subtree adjacency, subtree hyperplane, and covariance & \cref{sec:intro} & \hyperref[nt:stars]{p.~\pageref*{nt:stars}} \\[5pt]
+$Z_{\Gamma,\boldsymbol{\lambda}}$, $Z_{x,\boldsymbol{\lambda}}$, $Z_{B_R(x),E}^{(k)}$, $\mathcal{N}$ & Independent-$k$-tuple Gaussian waves on $\Gamma$, $C_x$, $B_R(x)$, and normal distribution & \cref{sec:intro} & \hyperref[nt:stars]{p.~\pageref*{nt:stars}} \\[5pt]
+$X_a$, $X_{C_{x,i}}$, $C_{x,i}$, $\alpha_x(u)$, $W_2$ & Rescaled eigenvector $\sqrt{M}u_a$, lifted-star restriction, lifted star, fiber mass, and Wasserstein-2 distance & \cref{sec:intro} & \hyperref[nt:scaledX]{p.~\pageref*{nt:scaledX}} \\[5pt]
+$\widehat{X}_{B_{R_0}((x,i))}$, $R_0$, $\delta_N$ & Radius-$R_0$ ball field on tree indices, ball radius, and spectral window width & \cref{sec:intro} & \hyperref[nt:hatX]{p.~\pageref*{nt:hatX}} \\[5pt]
+$\Law$, $\Prob$ & Probability distribution and probability measure & \cref{sec:intro} & (\ref*{eq:thmC2}), \hyperref[eq:thmC2]{p.~\pageref*{eq:thmC2}} \\[5pt]
+$\E$ & Expectation operator & \cref{sec:intro} & (\ref*{eq:thmC1}), \hyperref[eq:thmC1]{p.~\pageref*{eq:thmC1}} \\[5pt]
+$\mu_N^{\mathrm{new}}$, $\mu_N$, $\mathrm{Sine}_1$ & Rescaled new and full eigenvalue point processes and GOE bulk limit process & \cref{sec:intro} & \hyperref[nt:muN]{p.~\pageref*{nt:muN}} \\[5pt]
+$\Sigma_{xy,\lambda}$, $X_{xy,i}$ & Normalized edge covariance $\bar{\sigma}_\lambda^{-1}\operatorname{Im}G|_{xy}(\lambda+i0)$ and lifted-edge vector & \cref{sec:frame} & \hyperref[nt:Sigmaxy]{p.~\pageref*{nt:Sigmaxy}} \\[5pt]
+$L_{x,\boldsymbol{\lambda}}$, $E_x$, $S_{x,a}$, $U_{x,a}$, $S_x$, $U_x$ & Whitening isomorphism, whitened star space, and scalar/transverse orthogonal decompositions & \cref{sec:frame} & \hyperref[nt:whitening]{p.~\pageref*{nt:whitening}} \\[5pt]
+$V_{xy}$, $V_{xy,a}$, $P_{xy}$, $W_{x\to y}$, $Y$ & Edge subspace, $a$-th component, orthogonal projection, reversal isometry, and whitened vector & \cref{sec:frame} & \hyperref[nt:whitening]{p.~\pageref*{nt:whitening}} \\[5pt]
+$A_{xy}$ & Real positive-semidefinite frame operator on $E_x$ for directed edge $(x,y)$ & \cref{sec:frame} & (\ref*{eq:Axy}), \hyperref[eq:Axy]{p.~\pageref*{eq:Axy}} \\[5pt]
+$e_{xy,a}$, $e_{x,0,a}$ & Transverse edge unit vector in $U_{x,a}$ and root basis vector in $S_{x,a}$ & \cref{sec:frame} & \hyperref[nt:transverse]{p.~\pageref*{nt:transverse}} \\[5pt]
+$c_{yw}^{(x,\lambda)}$ & Strictly negative transverse inner product $\langle e_{xy,\lambda},e_{xw,\lambda}\rangle$ & \cref{sec:frame} & (\ref*{eq:cyw}), \hyperref[eq:cyw]{p.~\pageref*{eq:cyw}} \\[5pt]
+$D_{xy}$, $S_{xy}$ & Imaginary-part inverse block and Schur-complement matrix on edge $\{x,y\}$ & \cref{sec:frame} & \hyperref[nt:Dxy]{p.~\pageref*{nt:Dxy}} \\[5pt]
+$D_{C_x}$, $S_{C_x}$ & Imaginary-part inverse block and Schur-complement matrix on star $C_x$ & \cref{sec:frame} & \hyperref[nt:DCx]{p.~\pageref*{nt:DCx}} \\[5pt]
+$\mathcal{F}_\lambda(Z_\lambda)$, $h_{\mathcal{H}_{x,\lambda}}$ & Bethe free energy functional and intrinsic differential entropy on $\mathcal{H}_{x,\lambda}$ & \cref{sec:frame} & \hyperref[nt:betheF]{p.~\pageref*{nt:betheF}} \\[5pt]
+$\Psi_H(z)$, $\operatorname{Re}$ & Holomorphic Bethe free energy potential on $\C_+$ and real part & \cref{sec:frame} & \hyperref[nt:PsiH]{p.~\pageref*{nt:PsiH}} \\[5pt]
+$\gamma_{E_x}$, $\gamma_{V_{xy}}$, $\boldsymbol{\mu}$, $Y(x)$, $G_x$ & Standard Gaussian measures on $E_x$ and $V_{xy}$, edge-consistent law tuple, and independent copies & \cref{sec:chaos} & \hyperref[nt:entdef]{p.~\pageref*{nt:entdef}} \\[5pt]
+$s$, $f_{x,s}$, $u_{x,s}$, $f_{xy,s}$, $C_{xy}$, $\Ent$, $I$ & Smoothing parameter, smoothed densities, centered density, edge conditional expectation, relative entropy, and Fisher information & \cref{sec:chaos} & \hyperref[nt:entdef]{p.~\pageref*{nt:entdef}} \\[5pt]
+$\Delta_s^{\mathrm{lift}}$, $Q^{\mathrm{lift}}$ & Lift relative-entropy deficit functional and Chaos-$j$ lift quadratic form & \cref{sec:chaos} & (\ref*{eq:DeltaQ}), \hyperref[eq:DeltaQ]{p.~\pageref*{eq:DeltaQ}} \\[5pt]
+$\lambda_a$, $\lambda_b$, $\boldsymbol{\psi}$ & Bulk energy pair and edge-consistent 2nd-Wiener-chaos tuple & \cref{sec:chaos} & \hyperref[nt:normhyp]{p.~\pageref*{nt:normhyp}} \\[5pt]
+$\mathcal{N}_\lambda$, $\Tr$ & Diagonal Chaos-2 unit-norm hyperplane and matrix trace & \cref{sec:chaos} & \hyperref[nt:Nlam]{p.~\pageref*{nt:Nlam}} \\[5pt]
+$\mathcal{N}_{\lambda_a,\lambda_b}$ & Off-diagonal Chaos-2 orthogonality hyperplane & \cref{sec:chaos} & \hyperref[nt:Nlamab]{p.~\pageref*{nt:Nlamab}} \\[5pt]
+$\kappa_2$ & Uniform Chaos-2 coercivity constant on compact bulk domains & \cref{sec:chaos} & \hyperref[nt:kappa2]{p.~\pageref*{nt:kappa2}} \\[5pt]
+$s_{xy}$ & Edge reversal sine factor $\sqrt{1-\theta_{xy}^2}>0$ & \cref{sec:chaos} & \hyperref[nt:sxy]{p.~\pageref*{nt:sxy}} \\[5pt]
+$T$ & Symmetric trilinear form on $E_x$ commuting with all edge projections $P_{xy}$ & \cref{sec:chaos} & \hyperref[nt:trilin]{p.~\pageref*{nt:trilin}} \\[5pt]
+$\kappa_j$ & Uniform unconditional Chaos-$j$ coercivity constant for $j\ge 3$ & \cref{sec:chaos} & \hyperref[nt:kappaj]{p.~\pageref*{nt:kappaj}} \\[5pt]
+$T_w$ & Symmetric operator on $E_x$ defined by $\langle T_w u,v\rangle=T(u,v,w)$ & \cref{sec:chaos} & \hyperref[nt:Tw]{p.~\pageref*{nt:Tw}} \\[5pt]
+$B_0$, $B_{r_0}(C_x)$, $B_{r_0}(e_{xy})$, $\overline{\Omega}$ & Radius-$r_0$ tree star and edge neighborhoods and tree-like event & \cref{sec:counting} & \hyperref[nt:ballnot]{p.~\pageref*{nt:ballnot}} \\[5pt]
+$\widetilde{W}_\Gamma$, $\xi^{\mathrm{ref}}_\Gamma$ & Non-singular ball field and independent reference Gaussian on bad indices & \cref{sec:counting} & \hyperref[nt:tildeW]{p.~\pageref*{nt:tildeW}} \\[5pt]
+$\vartheta_{r_0}$, $\mathcal{E}_{\mathrm{cnt},r_0}$, $k$, $r_0$ & Counting exponent, high-probability profile counting event, tuple size, and ball radius & \cref{sec:counting} & \hyperref[nt:thetar0]{p.~\pageref*{nt:thetar0}} \\[5pt]
+$Q_{\mathcal{A}}$, $w^{(x,i)}$, $\tilde{Z}_{\mathbf{p}}$, $\mathcal{A}$ & Super-coloring alphabet size, ordered star word, profile count of labelings, and alphabet & \cref{sec:counting} & \hyperref[nt:starword]{p.~\pageref*{nt:starword}} \\[5pt]
+$\delta$, $L$, $q_0$, $q$, $g$, $c$, $\xi$, $\tilde{\xi}$ & Grid scale $N^{-\vartheta_{r_0}}$, clipping bound, alphabet sizes, quantization maps, grid coloring, and super-coloring (Section~\ref*{sec:counting}) & \cref{sec:counting} & \hyperref[nt:gridcol]{p.~\pageref*{nt:gridcol}} \\[5pt]
+$N_{\Gamma,\lambda}$, $c_{r_0}(\boldsymbol{\lambda})$, $\widetilde{\mathcal{F}}_{\boldsymbol{\lambda},r_0}^{\mathrm{lift}}$ & Interior constraint matrix, deterministic Jacobian shift, and Jacobian-adjusted radius-$r_0$ free energy & \cref{sec:counting} & \hyperref[nt:jacF]{p.~\pageref*{nt:jacF}} \\[5pt]
+$I_K$, $\Omega_{\mathrm{ent},r_0}$, $\eta$ & Compact energy union containing $K$, combined entropy event, and resolvent noise scale $N^{-c_0}$ & \cref{sec:counting} & \hyperref[nt:IKeta]{p.~\pageref*{nt:IKeta}} \\[5pt]
+$x_{a,v}$, $\zeta$, $Q_a$ & Rescaled eigenvector entry, resolvent Gaussian noise vector, and noise covariance at $\lambda_a$ & \cref{sec:counting} & \hyperref[nt:Qa]{p.~\pageref*{nt:Qa}} \\[5pt]
+$c_2$ & Vertical Stieltjes entropy approximation exponent $\min(c_0,c_1/2)$ & \cref{sec:counting} & \hyperref[nt:c2]{p.~\pageref*{nt:c2}} \\[5pt]
+$D_\Gamma$, $S_\Gamma^{-1}$, $\zeta_{\widetilde{H},\lambda}$ & Diagonal imaginary-part inverse on $\Gamma$, 2-Markov precision matrix, and tree-resolvent Gaussian field & \cref{sec:counting} & \hyperref[nt:twoMarkov]{p.~\pageref*{nt:twoMarkov}} \\[5pt]
+$q_\Gamma$, $U_\perp$ & Number of interior vertices $|\Gamma^\circ|$ and orthonormal basis of $\mathcal{H}_{\Gamma,\lambda}^\perp$ & \cref{sec:counting} & \hyperref[nt:qGamma]{p.~\pageref*{nt:qGamma}} \\[5pt]
+$c_2'$ & Rescaled normal-separation exponent $\min(c_2,c_0/2)$ & \cref{sec:counting} & \hyperref[nt:c2p]{p.~\pageref*{nt:c2p}} \\[5pt]
+$g_{x,j}$, $\boldsymbol{g}_2$, $\boldsymbol{g}_4$ & $j$-th Wiener chaos projection of $u_{x,s}$ and full Chaos-2 and Chaos-4 tuples & \cref{sec:bootstrap} & \hyperref[nt:gchaos]{p.~\pageref*{nt:gchaos}} \\[5pt]
+$r$, $K(r;y,z)$ & Square-root smoothing parameter $\sqrt{s}$ and Mehler kernel (Section~\ref*{sec:bootstrap}) & \cref{sec:bootstrap} & \hyperref[nt:rmehler]{p.~\pageref*{nt:rmehler}} \\[5pt]
+$B$ & Complete delocalization upper bound $C(\log N)^C$ on $|Y(x)|$ (Section~\ref*{sec:bootstrap}) & \cref{sec:bootstrap} & \hyperref[nt:Bboot]{p.~\pageref*{nt:Bboot}} \\[5pt]
+$\varepsilon$ & Entropy-deficit bound $N^{-\omega}$ in the chaos bootstrap (Section~\ref*{sec:bootstrap}) & \cref{sec:bootstrap} & \hyperref[nt:epsboot]{p.~\pageref*{nt:epsboot}} \\[5pt]
+$s_0$ & Upper threshold $\min(cB^{-2},\kappa_2/(4CC_0))$ for the smoothing parameter & \cref{sec:bootstrap} & \hyperref[nt:s0boot]{p.~\pageref*{nt:s0boot}} \\[5pt]
+$h_x$ & Log-density $\log f_{x,1/4}$ in the zero-Fisher-deficit star Gaussianity proof & \cref{sec:bootstrap} & \hyperref[nt:hx]{p.~\pageref*{nt:hx}} \\[5pt]
+$\Psi^E$, $\tilde{\Phi}$, $\tilde{h}(\Gamma)$, $\Phi$ & Independent Gaussian wave copy, smoothed limit field, Jacobian-adjusted subtree entropy, and subsequential limit field & \cref{sec:bootstrap} & \hyperref[nt:tildePhi]{p.~\pageref*{nt:tildePhi}} \\[5pt]
+$C$, $U$, $A$, $N_A$ & Nested finite subtrees, shell difference $U\setminus C$, and shell constraint submatrix & \cref{sec:bootstrap} & \hyperref[nt:coarea]{p.~\pageref*{nt:coarea}} \\[5pt]
+$V_y$, $W$, $I_{\mathrm{edge}}$ & Edge-step neighbor subtree, union subtree $B_{r_0}(e_{xy})$, and edge conditional mutual information & \cref{sec:bootstrap} & \hyperref[nt:edgestep]{p.~\pageref*{nt:edgestep}} \\[5pt]
+$C'$, $U_y$, $A_y$, $W'$, $I_{\mathrm{star}}$ & Star-step nested subtrees and multi-branch conditional mutual information & \cref{sec:bootstrap} & \hyperref[nt:starstep]{p.~\pageref*{nt:starstep}} \\[5pt]
+$\bar{a}_E$, $\bar{\sigma}$, $z_N(w)$, $x_j$, $m_N^{\mathrm{new}}$, $s_N(w)$ & Real/imaginary parts of $m_{\widetilde{H}}(E+i0)$, microscopic spectral parameter, rescaled eigenvalues, new Stieltjes transform, and shifted microscopic resolvent & \cref{sec:sine1} & \hyperref[nt:microloc]{p.~\pageref*{nt:microloc}} \\[5pt]
+$U_N$, $P_{\mathrm{new}}$ & Sampled-edge coordinate matrix in $\R^{M\times 4}$ and orthogonal projection onto $\mathcal{V}_{\mathrm{new}}$ & \cref{sec:sine1} & \hyperref[nt:UNPnew]{p.~\pageref*{nt:UNPnew}} \\[5pt]
+$M_N(z)$, $M_N(w)$, $y_{j,N}$ & Sampled-edge $4\times 4$ resolvent matrix and rescaled edge-entry eigenvector vector & \cref{sec:sine1} & (\ref*{eq:MN}), \hyperref[eq:MN]{p.~\pageref*{eq:MN}} \\[5pt]
+$\Pi$, $J$, $\Delta$, $\mathcal{A}_N$, $\tilde{\sigma}_{xy}$ & Switching permutation, pair adjacency, switching increment, distinct-pair event, and switched bijection & \cref{sec:sine1} & \hyperref[nt:switchmat]{p.~\pageref*{nt:switchmat}} \\[5pt]
+$A_2$, $S_2$, $A_4$, $S_4$, $R(H)$ & Real/imaginary parts of $G|_{xy}(E+i0)$, doubled $4\times 4$ blocks, and switching residual operator & \cref{sec:sine1} & \hyperref[nt:A4S4]{p.~\pageref*{nt:A4S4}} \\[5pt]
+$Z_0$, $\widehat{Z}_0$, $O_\theta$, $\widehat{O}_\theta$, $D_0$, $\kappa_{xy}(E)$, $\overline{M}(s)$ & Unreversed block symplectic generators, orthogonal flows, symmetric commutator, loop constant $8\det(S_2)$, and mean resolvent line & \cref{sec:sine1} & \hyperref[nt:Z0D0]{p.~\pageref*{nt:Z0D0}} \\[5pt]
+$p(s)$ & Real quadratic bridge polynomial $\det(A_2+sS_2)+(A_2+sS_2)_{12}$ & \cref{sec:sine1} & \hyperref[nt:pspoly]{p.~\pageref*{nt:pspoly}} \\[5pt]
+$\Omega_N$, $\eta_1$, $\overline{M}_N(z)$ & High-probability universality event, mesoscopic scale $N^{-1+\varepsilon}$, and edge-averaged resolvent & \cref{sec:sine1} & \hyperref[nt:OmegaN]{p.~\pageref*{nt:OmegaN}} \\[5pt]
+$f_x$, $z_1$, $D_x$ & Normalized fiber density ratio, mesoscopic anchor point, and locking difference & \cref{sec:sine1} & \hyperref[nt:fxz1]{p.~\pageref*{nt:fxz1}} \\[5pt]
+$c_3$ & Fiber-QUE microscopic mean-resolvent locking exponent & \cref{sec:sine1} & \hyperref[nt:c3]{p.~\pageref*{nt:c3}} \\[5pt]
+$s_N^{\mathrm{mac}}(z)$ & Shifted macroscopic new Stieltjes transform $(m_N^{\mathrm{new}}(z)-\bar{a}_E)/\bar{\sigma}$ & \cref{sec:sine1} & \hyperref[nt:sNmac]{p.~\pageref*{nt:sNmac}} \\[5pt]
+$\Gamma_{N,\eta}$, $\Gamma_N$ & Logarithmic truncation events for $s_N^{\mathrm{mac}}$ & \cref{sec:sine1} & \hyperref[nt:GammaN]{p.~\pageref*{nt:GammaN}} \\[5pt]
+$H_{\mathrm{m}}$, $\tilde{H}_{\mathrm{m}}$, $X_{\mathrm{m}}$, $\tilde{X}_{\mathrm{m}}$, $\tilde{s}$, $X'$ & Mean and centered $4\times 4$ resolvents before and after switching, switched Stieltjes parameter, and combined perturbation & \cref{sec:sine1} & \hyperref[nt:tildeHX]{p.~\pageref*{nt:tildeHX}} \\[5pt]
+$\mu$, $s$, $M$ & Joint subsequential limit of $(\mu_N^{\mathrm{new}}, s_N, M_N)$ (Section~\ref*{sec:sine1}) & \cref{sec:sine1} & \hyperref[nt:Sinfty]{p.~\pageref*{nt:Sinfty}} \\[5pt]
+$\mathcal{S}_\infty$, $\tilde{y}_\lambda$ & Limiting spectral $\sigma$-algebra $\sigma(\mu,s)$ and conditionally independent $\mathcal{N}(0,S_4)$ vectors & \cref{sec:sine1} & \hyperref[nt:Sinfty1]{p.~\pageref*{nt:Sinfty1}} \\[5pt]
+$\Gamma_N^{(R)}$ & Combined truncation event $\Gamma_N\cap\Gamma_{N,R/(M\bar{\sigma})}$ & \cref{sec:sine1} & \hyperref[nt:GammaNR]{p.~\pageref*{nt:GammaNR}} \\[5pt]
+$\eta'$ & Mesoscopic eigenvalue-count scale $K_0^{-1}N^{-1/2}$ & \cref{sec:sine1} & \hyperref[nt:etap]{p.~\pageref*{nt:etap}} \\[5pt]
+$K(w)$, $\tau(w)$ & Switch-invariant Schur complement $J-EI_4-M^{-1}$ and invariant trace $s-\partial_w\log\det M$ & \cref{sec:sine1} & (\ref*{eq:Ktau}), \hyperref[eq:Ktau]{p.~\pageref*{eq:Ktau}} \\[5pt]
+$K_\theta$, $M_\theta$, $s_\theta$ & Stationary rotated Schur complement, resolvent, and Stieltjes transform along $\widehat{O}_\theta$ & \cref{sec:sine1} & \hyperref[nt:flowtheta]{p.~\pageref*{nt:flowtheta}} \\[5pt]
+$\xi(w)$, $s[w,u]$ & Loop observable $\Tr(D_0 M(w))$ (Section~\ref*{sec:sine1}) and divided difference & \cref{sec:sine1} & \hyperref[nt:xiw]{p.~\pageref*{nt:xiw}} \\
+\end{longtable}
+}
+
+\end{document}
