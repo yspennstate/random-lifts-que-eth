@@ -1,5 +1,7 @@
 # Non-exchangeable fiber quantum unique ergodicity, fiber eigenstate thermalization, individual-eigenvector Gaussian waves, and bulk Sine_1 universality for random N-lifts of general base graphs
 
+Zenodo: [doi:10.5281/zenodo.25598500](https://doi.org/10.5281/zenodo.25598500) (all versions).
+
 For a uniform random N-lift G of a fixed finite connected simple base graph H with minimum degree at least 3 (regular or non-regular, bipartite or non-bipartite), the ensemble symmetry group S_N^{|V_H|} preserves every vertex fiber individually, so fiber masses and lifted-edge inner products are ensemble invariants rather than uniform constants. Do non-regular random lifts still satisfy quantitative quantum unique ergodicity, eigenstate thermalization, individual-eigenvector Gaussian-wave convergence on arbitrary balls of the universal cover, and GOE bulk local eigenvalue universality?
 
 Conditional on three unrefereed 2026 preprints (Huang-Xu, He-Huang-Wang, and Bourgade-Huang), this paper proves four results in the regular bulk spectrum S of the universal cover of H:
